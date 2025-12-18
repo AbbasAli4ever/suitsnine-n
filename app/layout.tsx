@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Libre_Caslon_Text, Unbounded, Open_Sans } from "next/font/google";
 import "./globals.css";
+import AOSInit from "@/components/AOSInit";
+import { Navbar } from "@/components/Navbar";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -42,6 +44,8 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${libreCaslon.variable} ${unbounded.variable} ${openSans.variable}`}
       >
+        <AOSInit />
+        <Navbar />
         {children}
       </body>
     </html>

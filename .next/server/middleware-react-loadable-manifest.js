@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST='{"src/components/AOSInit.tsx -> aos":{"id":908,"files":["static/chunks/908.953cb6129add5ffc.js"]}}';

@@ -1,58 +1,231 @@
+"use client";
+
 import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image";
+import { useLayoutEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { TextFade } from "@/components/animation/TextFade";
+import { image } from "framer-motion/client";
+
+gsap.registerPlugin(ScrollTrigger);
 const processSteps = [
   {
     title: "Intake & Authorization",
     description:
       "Complete our intake form and sign a Power of Attorney to allow our legal team to represent you effectively.",
+    image: "/frame-2147224638.svg",
   },
   {
     title: "Compliance First",
     description:
       "We ensure your account complies with platform guidelines by implementing proven, recommended practices. such as adding post purchase chargeback protection flows. putting together a risk assestment etc.",
-  },
+    image: "/step-2.png",
+    },
   {
     title: "Risk Assessment & Legal Notice",
     description:
       "Our team makes a thorough risk assessment, and our legal partner drafts and sends an official notice to open your case.",
+      image: "/step-3.png",
   },
   {
     title: "Secondary Review",
     description:
       "We provide you with customized guidance to initiate a second review on your account and review your account, ensuring the best chance for resolution.",
+      image: "/step-4.png",
   },
   {
     title: "Timeline & Updates",
     description:
       "First responses from platforms typically arrive within 14 days, detailing reinstatement, release, reserve changes, or the next steps, etc.",
+      image: "/step-2.png",
   },
   {
     title: "Final Escalation",
     description:
       "If unresolved, we pursue further escalation using all available options to achieve the best possible outcome.",
+      image: "/step-3.png",
   },
   {
     title: "More processors",
     description:
       "Since we would have got you compliant we can get you set up with some of our partnered processors to get you some other ones so you never go down",
+      image: "/step-4.png",
   },
 ];
 export const StepProcessSection = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const stepNumberRef = useRef<HTMLDivElement>(null);
+  const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const imageRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (!sectionRef.current || !stepNumberRef.current || !progressBarRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "center center",
+          end: `+=${(processSteps.length - 1) * 700}`,
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1,
+        },
+      });
+
+      // Set initial state for all steps except the first one
+      stepRefs.current.forEach((step, index) => {
+        if (index > 0 && step) {
+          gsap.set(step, { y: 400, opacity: 0, scale: 0.7 });
+        }
+      });
+
+      // Set initial state for all images except the first one
+      imageRefs.current.forEach((image, index) => {
+        if (index > 0 && image) {
+          gsap.set(image, { y: 400, opacity: 0, scale: 0.7 });
+        }
+      });
+
+      // Animate through each step
+      for (let i = 0; i < processSteps.length - 1; i++) {
+        const currentStep = stepRefs.current[i];
+        const nextStep = stepRefs.current[i + 1];
+        const currentImage = imageRefs.current[i];
+        const nextImage = imageRefs.current[i + 1];
+
+        if (currentStep && nextStep) {
+          // Animate current step out
+          tl.to(
+            currentStep,
+            {
+              y: -400,
+              opacity: 0,
+              scale: 0.9,
+              duration: 1,
+              ease: "power2.inOut",
+            },
+            i
+          );
+
+          // Animate next step in (parallel)
+          tl.to(
+            nextStep,
+            {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 1,
+              ease: "power2.inOut",
+            },
+            i
+          );
+
+          // Animate current image out (parallel with text)
+          if (currentImage) {
+            tl.to(
+              currentImage,
+              {
+                y: -400,
+                opacity: 0,
+                scale: 0.9,
+                duration: 1,
+                ease: "power2.inOut",
+              },
+              i
+            );
+          }
+
+          // Animate next image in (parallel with text)
+          if (nextImage) {
+            tl.to(
+              nextImage,
+              {
+                y: 0,
+                opacity: 1,
+                scale: 1,
+                duration: 1,
+                ease: "power2.inOut",
+              },
+              i
+            );
+          }
+
+          // Animate step number out (slide up)
+          tl.to(
+            stepNumberRef.current,
+            {
+              y: -30,
+              opacity: 0,
+              duration: 0.3,
+              ease: "power2.in",
+            },
+            i
+          );
+
+          // Update step number text and animate in (slide down from above)
+          tl.set(
+            stepNumberRef.current,
+            {
+              innerText: i + 2 < 10 ? `0${i + 2}` : `${i + 2}`,
+              y: 30,
+            },
+            i + 0.3
+          );
+
+          tl.to(
+            stepNumberRef.current,
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.3,
+              ease: "power2.out",
+            },
+            i + 0.3
+          );
+
+          // Update progress bar
+          tl.to(
+            progressBarRef.current,
+            {
+              width: `${((i + 2) / processSteps.length) * 100}%`,
+              duration: 1,
+              ease: "power2.inOut",
+            },
+            i
+          );
+        }
+      }
+    }, sectionRef);
+
+    return () => {
+      ctx.revert();
+      ScrollTrigger.getAll().forEach((st) => st.kill());
+    };
+  }, []);
+
   return (
-    <section className="flex flex-col w-full py-40 justify-center mx-auto  items-center relative">
+    <section
+      ref={sectionRef}
+      className="flex flex-col w-full py-40 justify-center mx-auto  items-center relative"
+      
+    >
       <div className="relative w-full">
         <div className="flex flex-col w-full max-w-[1140px] items-start gap-6 mx-auto h-[20%]  px-4">
-          <div className="flex flex-col items-center gap-4 relative w-full">
-            <h2 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-center">
-              Our simple
-              <span style={{ fontStyle: "italic", fontWeight: 700 }}>
-                {" "}
-                7 step process
-              </span>
-            </h2>
-            <p className="relative w-full mt-[-1.00px] [font-family:'Inter',Helvetica] font-normal text-body-text text-lg text-center tracking-[0] leading-7">
-              How Suitsnine Solutions Works
-            </p>
+          <div className="flex flex-col items-center gap-4 relative w-full" data-aos="fade-up" data-aos-duration="1500">
+            <TextFade direction="up">
+              <h2 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-center">
+                Our simple 7{" "}
+               <span style={{ fontFamily: '"Times New Roman", serif' }} className="italic bg-gradient-to-r from-[#683fd9] to-[#893ed4] bg-clip-text text-transparent">
+            step process
+          </span>
+              </h2>
+              <p className="relative w-full mt-[-1.00px] [font-family:'Inter',Helvetica] font-normal text-body-text text-lg text-center tracking-[0] leading-7">
+                How Suitsnine Solutions Works
+              </p>
+            </TextFade>
           </div>
         </div>
 
@@ -64,61 +237,57 @@ export const StepProcessSection = () => {
 
             <div className="relative w-[72px] h-[45px] ">
               <div className="flex flex-col w-[72px] items-center gap-[21px] relative">
-             
-               
-                    <div
-                    
-                      className={`self-stretch 
-                     
-                      font-normal text-headings text-[58.6px] tracking-[-2.34px] leading-[normal] relative [font-family:'Inter',Helvetica] text-center`}
-                    >
-                    01
-                    </div>
-                
+                <div
+                  ref={stepNumberRef}
+                  className="self-stretch font-normal text-headings text-[58.6px] tracking-[-2.34px] leading-[normal] relative [font-family:'Inter',Helvetica] text-center"
+                >
+                  01
+                </div>
               </div>
             </div>
           </div>
 
-          <img
-            className="relative w-[250px] h-[400px]"
-            alt="Frame"
-            src="/frame-2147224638.svg"
-          />
+          <div className="relative w-[250px] h-[400px]">
+            {processSteps.map((step, index) => (
+              <img
+                key={index}
+                ref={(el) => (imageRefs.current[index] = el)}
+                className="absolute object-contain top-0 left-0"
+                alt={`Frame ${index + 1}`}
+                src={step.image}
+                style={{ willChange: 'transform, opacity' }}
+              />
+            ))}
+          </div>
 
-          <div className="relative w-[550px]">
-            <div className="flex flex-col w-[550px] items-start gap-[100px] relative">
-              <div className="flex flex-col items-start gap-6 relative w-full">
+          <div className="relative w-[550px] h-[400px]">
+            {processSteps.map((step, index) => (
+              <div
+                key={index}
+                ref={(el) => (stepRefs.current[index] = el)}
+                className="flex flex-col w-[550px] items-start gap-6 absolute top-0 left-0"
+                style={{ willChange: 'transform, opacity' }}
+              >
                 <h3 className="relative w-full mt-[-1.00px] [font-family:'Inter',Helvetica] font-bold text-headings text-4xl tracking-[-0.72px] leading-[39.6px]">
-                  {processSteps[0].title}
+                  {step.title}
                 </h3>
 
                 <p className="relative w-full [font-family:'Inter',Helvetica] font-normal text-body-text text-lg tracking-[0] leading-7">
-                  {processSteps[0].description}
+                  {step.description}
                 </p>
               </div>
-
-              {/* {processSteps.slice(1).map((step, index) => (
-                <div
-                  key={index}
-                  className="flex flex-col w-[200px] items-start gap-[8.73px] relative opacity-0"
-                >
-                  <h4 className="relative w-full mt-[-0.36px] [font-family:'Inter',Helvetica] font-bold text-headings text-[13.1px] tracking-[-0.26px] leading-[14.4px]">
-                    {step.title}
-                  </h4>
-
-                  <p className="relative w-full [font-family:'Inter',Helvetica] font-normal text-body-text text-[6.5px] tracking-[0] leading-[10.2px]">
-                    {step.description}
-                  </p>
-                </div>
-              ))} */}
-            </div>
+            ))}
           </div>
         </div>
 
         <div className="flex justify-center px-4 ">
           <div className="w-full max-w-[1140px]">
             <div className="w-full h-2 bg-[#f0f2ff]" />
-            <div className="w-[162px] h-2 bg-[linear-gradient(90deg,rgba(20,71,230,1)_0%,rgba(176,57,206,1)_100%)] -mt-2" />
+            <div
+              ref={progressBarRef}
+              className="h-2 bg-[linear-gradient(90deg,rgba(20,71,230,1)_0%,rgba(176,57,206,1)_100%)] -mt-2 transition-all"
+              style={{ width: `${(1 / processSteps.length) * 100}%`, willChange: 'width' }}
+            />
           </div>
         </div>
       </div>

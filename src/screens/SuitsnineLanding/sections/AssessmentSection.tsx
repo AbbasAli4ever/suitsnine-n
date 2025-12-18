@@ -1,52 +1,102 @@
-// components/InstantFundReleaseAssessment.js
+"use client";
 
-import React from 'react';
+import { Button } from '@/components/ui/button';
+import React, { useRef, useState } from 'react';
+import { TextFade } from '@/components/animation/TextFade';
+import { gsap } from 'gsap';
+import { Question } from '@/screens/Questions/Question';
 
 const AssessmentSection = () => {
+  const [showQuestions, setShowQuestions] = useState(false);
+  const questionsRef = useRef<HTMLDivElement>(null);
+
+  const handleButtonClick = () => {
+    setShowQuestions(true);
+
+    // Wait for next frame to ensure DOM is updated
+    requestAnimationFrame(() => {
+      if (questionsRef.current) {
+        // Set initial position (off-screen to the right)
+        gsap.set(questionsRef.current, {
+          x: '100%',
+          opacity: 0,
+        });
+
+        // Animate slide in from right
+        gsap.to(questionsRef.current, {
+          x: 0,
+          opacity: 1,
+          duration: 1.2,
+          ease: 'power3.out',
+        });
+      }
+    });
+  };
+
   return (
-    // Outer container for padding and light background color (matching the image's background)
-    <section className="flex items-center justify-center min-h-screen p-4 sm:p-8 bg-gray-50  bg-[url(/Rectangle14.png)] dark:bg-gray-900">
-    
-      <div 
-        className="relative w-full max-w-[990px] p-8 py-40 text-center text-white rounded-xl shadow-2xl"
-        style={{ 
-          background: 'linear-gradient(135deg, #0a1147 0%, #1a0033 100%)', // Custom dark/blue-purple gradient
-        }}
+    <>
+      {/* Outer container for padding and light background color (matching the image's background) */}
+      <section
+        className="flex items-center justify-center min-h-screen p-4 sm:p-8 bg-[#f0f3ff]"
+        data-aos="fade-up"
+        data-aos-duration="1500"
       >
-        
-        {/* --- Title Section --- */}
-        <div className="mb-6">
-          <p className="text-2xl italic font-serif opacity-90 mb-1">
-            Instant Fund Release
-          </p>
-          
-          {/* Main Title - Larger and Centered */}
-          {/* 'text-5xl' for large screens, 'sm:text-6xl' for mobile, 'font-extrabold' for weight.
-            The purple underline is simulated by the 'border-b-4' with a margin.
-          */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold pb-2 mx-auto border-b-4 border-purple-600 inline-block px-4">
-            Assessment
-          </h1>
-        </div>
-        
-        {/* --- Subtext/Description --- */}
-        <p className="text-base sm:text-lg opacity-80 mb-10 mt-4 px-2">
-          Find out how your frozen money can be unlocked under 30 seconds.
-        </p>
-        
-        
-        <button
-          type="button"
-          className="inline-flex items-center justify-center px-8 py-3 text-base font-semibold leading-6 text-gray-900 transition duration-150 ease-in-out bg-amber-500 rounded-full hover:bg-amber-600 focus:outline-none focus:ring-4 focus:ring-amber-500 focus:ring-opacity-50"
+
+        <div
+          className="relative w-full max-w-[990px] p-8 py-28 text-center text-white rounded-xl shadow-2xl bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)]"
+
         >
-          Let Us Help You
-          <svg className="ml-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-            <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
-          </svg>
-        </button>
-        
-      </div>
-    </section>
+
+          {/* --- Title Section --- */}
+          <TextFade direction="up">
+            <div className="mb-6">
+              <p style={{ fontFamily: '"Times New Roman", serif' }} className="text-4xl sm:text-5xl md:text-6xl italic font-serif font-bold mb-1">
+                Instant Fund Release
+              </p>
+
+              {/* Main Title - Larger and Centered */}
+              {/* 'text-5xl' for large screens, 'sm:text-6xl' for mobile, 'font-extrabold' for weight.
+                The purple underline is simulated by the 'border-b-4' with a margin.
+              */}
+              <h1 style={{ fontFamily: '"Times New Roman", serif' }} className="text-4xl sm:text-5xl md:text-6xl font-bold italic pb-2 mx-auto inline-block bg-gradient-to-r from-[#c5bfec] to-[#9090f5] bg-clip-text text-transparent px-4">
+                Assessment
+              </h1>
+            </div>
+
+            {/* --- Subtext/Description --- */}
+            <p className="text-base sm:text-lg w-full md:w-[400px] mx-auto mb-10 mt-4 px-2">
+              Find out how your frozen money can be unlocked under 30 seconds.
+            </p>
+          </TextFade>
+
+
+         <Button
+            variant="orange"
+            size="xl"
+            icon="/buttonarrow.png"
+            iconAlt="arrow"
+            iconWidth={24}
+            iconHeight={24}
+            className="border border-white"
+            onClick={handleButtonClick}
+          >
+            Let Us help You
+          </Button>
+
+        </div>
+      </section>
+
+      {/* Questions Component with Slide Animation */}
+      {showQuestions && (
+        <div
+          ref={questionsRef}
+          className="fixed inset-0 z-50 overflow-auto"
+          style={{ willChange: 'transform, opacity' }}
+        >
+          <Question />
+        </div>
+      )}
+    </>
   );
 };
 

@@ -1,7 +1,10 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
+import NumberFlow from '@number-flow/react'
+
+import { Button } from "@/components/ui/button";
 
 export const HeroSection = () => {
   const headingRef = useRef(null);
@@ -10,6 +13,14 @@ export const HeroSection = () => {
   const frame2Ref  = useRef(null);
   const frame3Ref  = useRef(null);
 
+  // State for animated numbers
+  const customerValues = [141, 156, 278, 192, 205];
+  const [currentCustomerIndex, setCurrentCustomerIndex] = useState(0);
+
+  const successRateValues = [14, 18, 22, 16, 20];
+  const [currentSuccessIndex, setCurrentSuccessIndex] = useState(0);
+
+// GSAP animation
 useEffect(() => {
   let ctx = gsap.context(() => {
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -59,25 +70,44 @@ useEffect(() => {
       );
   });
 
-  return () => ctx.revert(); 
+  return () => ctx.revert();
 }, []);
 
+// Number animation - cycle through values every 2 seconds
+useEffect(() => {
+  const interval = setInterval(() => {
+    setCurrentCustomerIndex((prev) => (prev + 1) % customerValues.length);
+    setCurrentSuccessIndex((prev) => (prev + 1) % successRateValues.length);
+  }, 2000);
+
+  return () => clearInterval(interval);
+}, [customerValues.length, successRateValues.length]);
+
   return (
-    <section className="w-full bg-[url('/dots-bg.png')]  bg-center bg-no-repeat py-16 px-4 md:px-10 lg:px-20 relative overflow-hidden">
+    <section className="w-full py-8 px-4 md:px-10 lg:px-20 relative overflow-hidden">
+      {/* Background dots image */}
+      <Image
+        src="/dots-bg.png"
+        alt=""
+        fill
+        className="object-contain object-top pointer-events-none"
+        style={{ zIndex: 0 }}
+        priority
+      />
 
       {/* Floating badges */}
       <img
         src="/wise-badge.png"
-        className="hidden md:block absolute left-10 top-32 w-28 rotate-[-20deg]"
+        className="hidden md:block absolute left-[220px] top-[340px] w-28 rotate-[0deg] z-10"
       />
       <img
         src="/stripe-badge.png"
-        className="hidden md:block absolute right-10 top-24 w-28 rotate-[20deg]"
+        className="hidden md:block absolute right-32 top-20 w-20 z-10"
       />
 
       {/* Tag */}
-      <div className="flex justify-center">
-        <span className="px-4 py-2 rounded-full bg-[#E7EAFE] text-[#4A4F7C] text-sm font-medium">
+      <div className="flex justify-center relative z-10">
+        <span className="px-16 py-1.5 rounded-full bg-[#E7EAFE] text-[#4A4F7C] text-sm font-medium">
           Let Us Help You
         </span>
       </div>
@@ -85,11 +115,11 @@ useEffect(() => {
       {/* Heading */}
       <h1
         ref={headingRef}
-        className="text-center mt-6 text-4xl md:text-[72px] font-bold text-[#0D0D0D] leading-tight"
+        className="text-center mt-6 text-5xl md:text-[72px] font-bold text-[#0D0D0D] leading-[50px] sm:leading-[70px] relative z-10"
       >
         Release your <br />
         <span
-  className="italic  text-[72px] leading-[80px] font-['Libre_Caslon_Text'] text-[#0B1F8F]"
+  className="italic  text-6xl sm:text-[72px] leading-[50px] sm:leading-[80px] font-['Libre_Caslon_Text'] text-[#0B1F8F]"
 >
   funds {" "}
 </span>
@@ -100,76 +130,137 @@ Fast
       {/* Subtext */}
       <p
         ref={subtextRef}
-        className="mt-4 text-center text-[#4B4B4B] text-base md:text-[18px] max-w-xl mx-auto"
+        className="mt-4 text-center text-[#4B4B4B] text-2xl md:text-[18px] max-w-[280px] sm:max-w-xl mx-auto relative z-10"
       >
-        Money stuck with a payment processor? <br />
+        Money stuck with a <br className="block sm:hidden"/>payment processor? <br/>
         We get it back, guaranteed, or you pay nothing
       </p>
 
       {/* Stats + Button */}
-      <div className="flex justify-center items-center gap-12 mt-8">
-        <div className="flex text-center items-center gap-2">
-          <Image
-            src="/poepleimg.png"
-            alt=""
-            width={80}
-            height={80}
-            className="object-contain"
-          />
+      <div className="flex flex-col md:flex-row justify-center items-center  mr-0 sm:mr-12 gap-2 sm:gap-6 mt-6 sm:mt-8 relative z-10">
+        <div className="hidden sm:flex text-center items-center gap-2">
+          {/* Three overlapping avatars */}
+          <div className="flex items-center -space-x-3">
+            <Image
+              src="/person.jpg"
+              alt=""
+              width={40}
+              height={40}
+              className="rounded-full border border-white object-cover"
+            />
+            <Image
+              src="/person.jpg"
+              alt=""
+              width={40}
+              height={40}
+              className="rounded-full border border-white object-cover"
+            />
+            <Image
+              src="/person.jpg"
+              alt=""
+              width={40}
+              height={40}
+              className="rounded-full border border-white object-cover"
+            />
+          </div>
           <div>
-            <h3 className="text-2xl font-medium tracking-[6px]">141+</h3>
+            <h3 className="text-2xl font-medium tracking-0">
+              <NumberFlow value={customerValues[currentCustomerIndex]}/>+
+            </h3>
             <p className="text-gray-600 text-[10px]">Happy Customers</p>
           </div>
         </div>
 
-        <button className="bg-[#F7A530] hover:bg-[#e7991c] transition text-white font-semibold px-8 py-4 rounded-full text-lg shadow-md">
+        <Button
+          variant="orange"
+          size="xl"
+          icon="/buttonarrow.png"
+          iconAlt="arrow"
+          iconWidth={24}
+          iconHeight={24}
+        >
           Let Us help You
-        </button>
-
-        <div className="flex text-center items-center gap-2">
+        </Button>
+        <div className="flex flex-row gap-8">
+        <div className="sm:hidden flex flex-col-reverse sm:flex-row text-center items-center gap-1 sm:gap-2">
+          {/* Three overlapping avatars */}
+          <div className="flex items-center -space-x-3">
+            <Image
+              src="/person.jpg"
+              alt=""
+              width={40}
+              height={40}
+              className="rounded-full border border-white object-cover"
+            />
+            <Image
+              src="/person.jpg"
+              alt=""
+              width={40}
+              height={40}
+              className="rounded-full border border-white object-cover"
+            />
+            <Image
+              src="/person.jpg"
+              alt=""
+              width={40}
+              height={40}
+              className="rounded-full border border-white object-cover"
+            />
+          </div>
+          <div>
+            <h3 className="text-3xl sm:text-2xl font-medium tracking-0">
+              <NumberFlow value={customerValues[currentCustomerIndex]}/>+
+            </h3>
+            <p className="text-gray-600 text-[16px]">Happy Customers</p>
+          </div>
+        </div>
+        <div className="flex flex-col-reverse sm:flex-row text-center items-center gap-1 sm:gap-2">
           <Image
             src="/icons1.png"
             alt=""
             width={50}
             height={50}
-            className="object-contain"
+            className="object-contain w-[40px] h-[40px] sm:w-[50px] sm:h-[50px] "
           />
           <div>
-            <h3 className="text-2xl font-medium tracking-[6px] ">14%</h3>
-            <p className="text-gray-600 text-[10px]">Success rate</p>
+            <h3 className="text-3xl sm:text-2xl font-medium tracking-0 ">
+              <NumberFlow value={successRateValues[currentSuccessIndex]} />%
+            </h3>
+            <p className="text-gray-600 text-[16px] sm:text-[10px]">Success rate</p>
           </div>
+        </div>
         </div>
       </div>
 
       {/* Bottom frames */}
-      <div className="flex justify-between items-center mt-16 relative w-full">
-        <div ref={frame1Ref} className="w-1/3 flex justify-start">
-          <Image
-            src="/frame1.png"
-            alt="frame1"
-            width={450}
-            height={300}
-            className="object-contain"
-          />
-        </div>
-
-        <div ref={frame2Ref} className="w-1/3 flex justify-center">
-          <Image
-            src="/frame2.png"
+      <div className="flex justify-center items-center h-[300px] mt-0 sm:mt-[50px] ml-0 xl:ml-5 relative w-full z-10">
+        <div ref={frame1Ref} className="flex absolute top-0 -left-[240px] sm:left-[150px]">
+           <Image
+            src="/Hero1.png"
             alt="frame2"
-            width={450}
+            width={280}
             height={300}
-            className="object-contain"
+            className="object-contain w-[250px] sm:w-[280px] h-auto rounded-2xl rotate-12 shadow-2xl"
           />
         </div>
 
-        <div ref={frame3Ref} className="w-1/3 flex justify-end">
+        <div ref={frame2Ref} className="flex absolute top-[30px] left-1/2 translate-x-[-50%] w-[250px] sm:w-[280px]">
           <Image
-            src="/frame3.png"
-            alt="frame3"
-            width={450}
+            src="/Hero2.png"
+            alt="frame2"
+            width={280}
             height={300}
-            className="object-contain"
+            className="object-contain w-[250px] sm:w-[280px] h-auto rounded-2xl shadow-none sm:shadow-2xl"
+          />
+        </div>
+
+        <div ref={frame3Ref} className="flex absolute top-0 -right-[240px] sm:right-[150px]">
+           <Image
+            src="/Hero3.png"
+            alt="frame2"
+            width={280}
+            height={300}
+            className="object-contain w-[250px] sm:w-[280px] h-auto rounded-2xl -rotate-12 shadow-2xl"
           />
         </div>
       </div>

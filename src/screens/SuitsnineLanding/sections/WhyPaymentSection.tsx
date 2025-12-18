@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import Image from "next/image"; 
+import Image from "next/image";
+import { TextFade } from "@/components/animation/TextFade"; 
 
 // 1. Define the Interface for a Reason Card Object
 interface ReasonCardData {
@@ -10,6 +11,7 @@ interface ReasonCardData {
   description: string;
   iconWidth: string;
   iconHeight: string;
+  animation?: string;
 }
 
 const reasonCards: ReasonCardData[] = [ // Apply the type here
@@ -21,6 +23,7 @@ const reasonCards: ReasonCardData[] = [ // Apply the type here
       "Platforms may freeze funds while verifying identity, reviewing risk, or investigating flagged activity.",
     iconWidth: "w-[61px]",
     iconHeight: "h-[75px]",
+    animation: "fade-down-right",
   },
   {
     bgColor: "bg-[#fce7eb]",
@@ -30,6 +33,7 @@ const reasonCards: ReasonCardData[] = [ // Apply the type here
       "Refund claims or disputes push processors to hold your payments while they assess risk and potential fraud.",
     iconWidth: "w-28",
     iconHeight: "h-[75px]",
+    animation: "fade-down",
   },
   {
     bgColor: "bg-[#e3f0fe]",
@@ -39,6 +43,7 @@ const reasonCards: ReasonCardData[] = [ // Apply the type here
       "Sudden spikes can activate automated risk protocols, causing temporary holds.",
     iconWidth: "w-[68px]",
     iconHeight: "h-[75px]",
+    animation: "fade-down-left",
   },
   {
     bgColor: "bg-[#ffefe2]",
@@ -48,6 +53,7 @@ const reasonCards: ReasonCardData[] = [ // Apply the type here
       "Any activity that brushes against platform rules can result in withheld funds.",
     iconWidth: "w-[54px]",
     iconHeight: "h-[75px]",
+    animation: "fade-up-right",
   },
   {
     bgColor: "bg-[#e5f6e1]",
@@ -56,6 +62,7 @@ const reasonCards: ReasonCardData[] = [ // Apply the type here
     description: "Missing or pending documentation slows access to your money.",
     iconWidth: "w-[108px]",
     iconHeight: "h-[75px]",
+    animation: "fade-up",
   },
 ];
 
@@ -64,40 +71,47 @@ interface ReasonCardProps {
     card: ReasonCardData;
     index: number;
     spanClass?: string;
+    animation?: string;
 }
 
 // 3. Apply the type to the component
-const ReasonCard = ({ card, index, spanClass = '' }: ReasonCardProps) => (
+const ReasonCard = ({ card, animation, index, spanClass = '' }: ReasonCardProps) => (
     <Card
       key={index}
       // Added spanClass for explicit control in the bottom row
       className={`flex flex-col rounded-2xl overflow-hidden shadow-lg border-2 border-solid border-[#e5e5e5ee] ${card.bgColor} ${spanClass}`}
+      data-aos={animation}
+      data-aos-duration="1500"
     >
       <CardContent className="flex flex-col items-start gap-6 p-6 relative h-full">
         {/* Decorative background shape */}
-        <div 
-          className={`absolute w-[100%] h-[100%] bg-white rounded-full opacity-20 hidden md:block ${
-            index < 3 
-              ? 'top-[-30%] left-[-20%]' 
-              : 'top-[-30%] right-[-20%]' 
+        {index < 3 && (
+        <div
+          className={`absolute w-[100%] h-[100%] bg-white rounded-full opacity-30 hidden md:block ${
+            index < 3
+              ? 'top-[0%] left-[-60%]'
+              : 'top-[-30%] right-[-20%]'
           }`}
-        />
+        />)
+        }
 
         <img
           className={`relative ${card.iconWidth} ${card.iconHeight} z-10`}
           alt={card.title}
           src={card.icon}
-          style={{ minHeight: '60px' }} 
+          style={{ minHeight: '60px' }}
         />
 
-        <div className="flex flex-col items-start gap-2 relative w-full z-10">
-          <h3 className="text-xl font-semibold text-[#364153] tracking-tight">
-            {card.title}
-          </h3>
-          <p className="text-sm text-[#364153] leading-relaxed">
-            {card.description}
-          </p>
-        </div>
+        <TextFade direction="up">
+          <div className="flex flex-col items-start gap-2 relative w-full z-10">
+            <h3 className="text-xl font-semibold text-[#364153] tracking-tight">
+              {card.title}
+            </h3>
+            <p className="text-sm text-[#364153] leading-relaxed">
+              {card.description}
+            </p>
+          </div>
+        </TextFade>
       </CardContent>
     </Card>
 );
@@ -105,19 +119,26 @@ const ReasonCard = ({ card, index, spanClass = '' }: ReasonCardProps) => (
 
 export const WhyPaymentSection = () => {
   return (
-    <section className="flex flex-col w-full justify-center items-center  bg-[url(/Rectangle34624548.png)]"> 
-      <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-20 lg:py-40 ">
+    <section
+      className="flex flex-col w-full justify-center items-center  bg-[url(/Rectangle34624548.png)]"
+      
+    >
+      <div className="relative w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-20 lg:py-40 ">
       
         {/* Main Title Section */}
-        <div className="text-center mb-10 sm:mb-16">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#364153] tracking-[-1px]">
-            Why Payment <span className="text-[#6C4298]">Holds Happen?</span>
-          </h1>
-          <p className="mt-4 text-lg sm:text-xl text-[#364153] max-w-3xl mx-auto">
-            Payment platforms pause funds for several reasons. Knowing these
-            triggers helps prevent future account issues and keeps your cash
-            flowing smoothly.
-          </p>
+        <div className="text-center mb-10 sm:mb-16" data-aos="fade-up" data-aos-duration="1500">
+          <TextFade direction="up">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-black tracking-[-1px]">
+              Why Payment <span style={{ fontFamily: '"Times New Roman", serif' }} className="italic bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent">
+            Holds Happen?
+          </span>
+            </h1>
+            <p className="mt-4 text-lg sm:text-2xl text-[#364153] max-w-3xl mx-auto">
+              Payment platforms pause funds for several reasons. Knowing these
+              triggers helps prevent future account issues and keeps your cash
+              flowing smoothly.
+            </p>
+          </TextFade>
         </div>
 
         {/* 1. Top Row Container (C1, C2, C3) - Standard 3-column equal split */}
@@ -125,7 +146,7 @@ export const WhyPaymentSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
             {/* The types for card and index are now inferred from reasonCards: ReasonCardData[] */}
             {reasonCards.slice(0, 3).map((card: ReasonCardData, index: number) => (
-                <ReasonCard card={card} index={index} key={index} />
+                <ReasonCard card={card} index={index} key={index} animation={card.animation}/>
             ))}
         </div>
 
@@ -138,52 +159,54 @@ export const WhyPaymentSection = () => {
                 index={3} 
                 key={3}
                 spanClass="lg:col-span-1"
+                animation="fade-up-right"
             />
             <ReasonCard 
                 card={reasonCards[4]} 
                 index={4} 
                 key={4}
                 spanClass="lg:col-span-1"
+                animation="fade-up"
             />
             
             {/* C6 (PROMO) - wide card (lg:col-span-2) */}
-            <Card 
-                className="rounded-2xl overflow-hidden shadow-lg 
-                           bg-gradient-to-r from-[#1F2C8F] to-[#090D29] 
+            <Card
+                className="rounded-2xl overflow-hidden shadow-lg
+                           bg-gradient-to-r from-[#1F2C8F] to-[#090D29]
                            min-h-[300px]
                            lg:col-span-2 /* Double the width of C4 and C5 */
                            md:col-span-2 /* Span full width on medium screens for flow */
                            "
+                           data-aos="fade-up-left" data-aos-duration="1500"
             >
-                <CardContent className="flex flex-col items-start p-8 sm:p-10 text-white h-full justify-between">
+                <CardContent className="flex flex-col relative items-start p-4 sm:py-6 sm:px-10 text-white h-full justify-between">
                     <img
-                        className="mb-4 w-10 h-10"
+                        className="mb-4 w-7 h-7 absolute top-2 left-4"
                         alt="Highlight"
                         src="/623c9a18994efe262cd60313-highlight-03-svg.svg"
                     />
-                    <div className="flex flex-col gap-2">
-                        <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight">
-                            Recover Your Funds Fast & Guaranteed
-                        </h2>
-                        <p className="mt-4 text-base font-light opacity-90">
-                            Don&apos;t wait around. Suitsnine takes the fight off your
-                            shoulders and gets your money back to where it belongs.
-                        </p>
-                    </div>
-                    <Button 
-                        className="mt-8 flex items-center justify-center gap-2 px-6 py-3 h-auto 
-                                   bg-[#EF962C] hover:bg-[#d68528] rounded-full 
-                                   border-2 border-solid border-white transition-colors"
-                    >
-                        <span className="font-semibold text-white text-base whitespace-nowrap">
-                            Let Us help You
-                        </span>
-                        <img
-                            className="w-5 h-5"
-                            alt="Arrow icon"
-                            src="/frame-1268.svg" 
-                        />
-                    </Button>
+                    <TextFade direction="up">
+                      <div className="flex flex-col gap-2">
+                          <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight">
+                              Recover Your Funds Fast & Guaranteed
+                          </h2>
+                          <p className="mt-4 text-base font-light opacity-90">
+                              Don&apos;t wait around. Suitsnine takes the fight off your
+                              shoulders and gets your money back to where it belongs.
+                          </p>
+                      </div>
+                    </TextFade>
+                     <Button
+          variant="orange"
+          size="xl"
+          icon="/buttonarrow.png"
+          iconAlt="arrow"
+          iconWidth={24}
+          iconHeight={24}
+          className="border-2 border-white"
+        >
+          Let Us help You
+        </Button>
                 </CardContent>
             </Card>
         </div>

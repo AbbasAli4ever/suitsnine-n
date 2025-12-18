@@ -7,6 +7,7 @@ import {
 } from "../../../components/ui/accordion";
 import { Button } from "../../../components/ui/button";
 import { Card, CardContent } from "../../../components/ui/card";
+import { TextFade } from "@/components/animation/TextFade";
 
 
 const faqItems = [
@@ -14,22 +15,29 @@ const faqItems = [
     question: "What does Suitsnine do?",
     answer:
       "We recover held, frozen, or delayed funds from major payment processors, guaranteed, or you don't pay.",
+    duration: "1200",
   },
   {
     question: "Which processors do you work with?",
     answer:
       "We recover held, frozen, or delayed funds from major payment processors, guaranteed, or you don't pay.",
+      duration: "1500",
   },
   {
     question: "How long does it take?",
     answer:
       "We recover held, frozen, or delayed funds from major payment processors, guaranteed, or you don't pay.",
+      duration: "1800",
   },
 ];
 
 export const TestimonialsSection = ()  => {
   return (
-    <section className="flex flex-col w-full items-start relative">
+    <section
+      className="flex flex-col w-full items-start relative"
+      data-aos="fade-up"
+      data-aos-duration="700"
+    >
    
 
       <div className="relative w-full bg-[#f0f1ff]">
@@ -37,32 +45,29 @@ export const TestimonialsSection = ()  => {
           <div className="w-full max-w-[1290px] grid grid-cols-1 lg:grid-cols-2 gap-12 py-40">
             <div className="flex flex-col items-start gap-8 lg:gap-10">
             {/* Title with two-line styling */}
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-none text-gray-900">
-              Frequently Asked
-              <br />
-              <span className="text-indigo-600">Questions</span>
-            </h2>
+            <TextFade direction="up">
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-none text-gray-900" data-aos="fade-right" data-aos-duration="1500">
+                Frequently Asked
+                <br />
+                <span style={{ fontFamily: '"Times New Roman", serif' }} className="italic bg-gradient-to-r from-[#1447E6] to-[#4e42dd] bg-clip-text text-transparent" data-aos="fade-right" data-aos-duration="1500">Questions</span>
+              </h2>
+            </TextFade>
 
             {/* Orange Button */}
-            <Button
-              className="flex w-fit h-[60px] px-8 py-4 rounded-[99px] shadow-lg
-                       bg-gradient-to-r from-amber-500 to-orange-400
-                       text-white text-base font-semibold whitespace-nowrap
-                       hover:from-amber-600 hover:to-orange-500 transition-colors"
-            >
-              Let Us help You
-              {/* This is a placeholder for your arrow icon */}
-              <svg 
-                className="ml-2 w-5 h-5" 
-                viewBox="0 0 24 24" 
-                fill="none" 
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path d="M14 5L21 12M21 12L14 19M21 12H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </Button>
+          <Button
+          variant="orange"
+          size="xl"
+          icon="/buttonarrow.png"
+          iconAlt="arrow"
+          iconWidth={24}
+          iconHeight={24}
+          data-aos="fade-right" data-aos-duration="1500"
+        >
+          Let Us help You
+        </Button>
 
-        <div className="relative  w-[226px] h-[221px] ml-auto flex ">
+
+        <div className="relative  w-[226px] h-[221px] ml-auto flex " data-aos="fade-up" data-aos-duration="1500">
           <div className="absolute w-10 h-10 bg-[#ee952d] rounded-[40px]" />
 
           <div className="absolute w-[91.15%] top-3  h-[209px] bg-[url(/bubble-purple-png.png)] bg-cover bg-[50%_50%]" />
@@ -76,6 +81,7 @@ export const TestimonialsSection = ()  => {
                   key={index}
                   value={`item-${index}`}
                   className="border-none rounded-xl shadow-md overflow-hidden bg-white"
+                  data-aos="fade-left" data-aos-duration={item.duration}
                 >
                   {/* Accordion Trigger (Header) */}
                   <AccordionTrigger className="flex items-center justify-between p-6 hover:no-underline">
