@@ -23,7 +23,7 @@ export const SuitsnineLanding = (): JSX.Element => {
     <div className="bg-[#f0f3ff] overflow-hidden w-full max-w-[1440px] justify-center mx-auto relative pt-20">
        <HeroSection />
       <PlatformsSection />
-      {/* <SuccessSection />
+      <SuccessSection />
       <WhyPaymentSection />
       <AboutUsSection />
       <AssessmentSection />
@@ -31,7 +31,7 @@ export const SuitsnineLanding = (): JSX.Element => {
       <StepProcessSection />
       <TrustedSection />
       <TestimonialsSection />
-      <FooterSection />  */}
+      <FooterSection /> 
     </div>
   );
 };
