@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import NumberFlow from '@number-flow/react';
 import { useEffect, useState } from 'react';
 import { TextFade } from '@/components/animation/TextFade';
+import Image from 'next/image';
 
 // The original scrolling numbers were complex for a static display,
 // so we'll use the static numbers visible in the image.
@@ -124,15 +125,16 @@ export const RecoveryPartnerSection = () => {
           <div className="flex flex-col items-center justify-center order-1 lg:order-2" data-aos="fade-left" data-aos-duration="1500">
             
             {/* Image Card Container */}
-            <div className="relative w-full max-w-lg  rounded-lg overflow-hidden ">
+            <div className="relative w-full max-w-lg rounded-lg overflow-hidden">
               {/* Image with object-cover to maintain aspect ratio and fill the space */}
-              <img
-                // **IMPORTANT**: You need to update this src path to your actual image file.
-                src={IMAGE_SRC} 
+              <Image
+                src={IMAGE_SRC}
                 alt="Trusted Recovery Partner talking to a customer"
+                width={550}
+                height={550}
                 className="w-full h-full object-contain rounded-lg"
-                // The image in the example is cropped/styled, so adding height limits
-                style={{ minHeight: '400px', maxHeight: '550px' }} 
+                style={{ minHeight: '400px', maxHeight: '550px' }}
+                priority
               />
               
               {/* Button Overlay (Positioned based on image) */}

@@ -56,9 +56,9 @@ export  const PlatformsSection = () => {
       
     >
       {/* Background Image */}
-      <div className="hidden sm:absolute top-0 left-0 w-full h-auto z-0">
+      <div className="hidden sm:block sm:absolute top-0 left-0 w-full h-auto z-0">
         <Image
-          src="/Rectangle 14.png"
+          src="/Rectangle-14.png"
           alt="Background"
           width={1920}
           height={400}
@@ -69,8 +69,8 @@ export  const PlatformsSection = () => {
 
       <div className="mx-auto backdrop-blur-[2px] text-center relative z-10">
         {/* Total Amount */}
-        <TextFade direction="up">
-          <h2 className="text-5xl md:text-[150px] font-bold " data-aos="fade-up"
+        <TextFade className="relative" direction="up">
+          <h2 className="text-6xl md:text-[150px] font-semibold sm:font-bold " data-aos="fade-up"
       data-aos-duration="1500">
             <span
               className="bg-clip-text text-transparent"
@@ -95,14 +95,43 @@ export  const PlatformsSection = () => {
             </span>
           </h2>
 
-          <p className="text-gray-600 mt-3">
-            Funds recovered from the following list of platforms,<br />
+          <p className="absolute -bottom-8 w-full left-1/2 transform -translate-x-1/2 text-gray-600 mt-3">
+            Funds recovered from the following list of platforms,<br className="hidden sm:block"/>
             We work with
           </p>
         </TextFade>
 
-        {/* Logo Grid */}
-        <div className={`w-full h-auto mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6`} data-aos="fade-up"
+        {/* Logo Grid - Mobile (2 columns, no animation) */}
+        <div className="w-full h-auto mt-14 grid grid-cols-2 sm:hidden">
+          {logos.map((logo, index) => {
+            // Pattern: 1 white, 2 transparent, 2 white, 2 transparent...
+            let isMobileWhite;
+            if (index === 0) {
+              isMobileWhite = true; // First one is white
+            } else {
+              const adjustedIndex = index - 1; // Shift by 1 after first item
+              isMobileWhite = Math.floor(adjustedIndex / 2) % 2 === 1; // Alternate pairs
+            }
+
+            return (
+              <div
+                key={index}
+                className={`py-5 px-14 flex items-center justify-center ${isMobileWhite ? "bg-white" : "bg-transparent"} border border-[#eeeffc]`}
+              >
+                <Image
+                  src={logo}
+                  alt="logo"
+                  width={160}
+                  height={36}
+                  className="object-contain"
+                />
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Logo Grid - Desktop and above (with animation) */}
+        <div className="hidden sm:grid w-full h-auto mt-16 grid-cols-3 md:grid-cols-4 lg:grid-cols-6" data-aos="fade-up"
       data-aos-duration="1500">
           {logos.map((logo, index) => {
             const row = Math.floor(index / columns);
@@ -118,7 +147,7 @@ export  const PlatformsSection = () => {
               <div
                 key={index}
                 className={`p-16 flex items-center justify-center ${backgroundColor} border border-[#eeeffc] transition-colors duration-500 ease-in-out`}
-                
+
               >
                 <Image
                   src={logo}

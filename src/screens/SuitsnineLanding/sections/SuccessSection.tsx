@@ -30,14 +30,14 @@ const caseStudies = [
 export const SuccessSection = () => {
   return (
     <section
-      className="flex flex-col w-full py-40 justify-center mx-auto  items-center relative"
+      className="flex flex-col w-full px-2 sm:px-0py-16 sm:py-40 justify-center mx-auto  items-center relative"
       
     >
       {/* Heading */}
       <TextFade direction="up">
         <h2
 
-          className="text-center  font-bold leading-[110%] tracking-[-1.12px] text-[40px] md:text-[50px] lg:text-[56px]" data-aos="fade-up"
+          className="text-center  font-bold leading-[110%] tracking-[-1.12px] text-[35px] md:text-[50px] lg:text-[56px]" data-aos="fade-up"
       data-aos-duration="1500"
         >
           Backed By a 90%
@@ -53,11 +53,11 @@ export const SuccessSection = () => {
         {/* Card 1 */}
         <div className="group cursor-pointer" data-aos="fade-down-right"
       data-aos-duration="1500">
-          <div className="bg-[#F0EBF6] relative rounded-xl h-[350px] pt-8 flex flex-col items-start overflow-hidden transition-shadow duration-300 hover:shadow-2xl">
+          <div className="bg-[#F0EBF6] relative rounded-xl h-[250px] sm:h-[350px] pt-8 flex flex-col items-start overflow-hidden transition-shadow duration-300 hover:shadow-2xl">
             <img
               src="/screen1.png"
               alt="Shopify Payment 1"
-              className="rounded-lg ml-auto w-[390px] h-[500px] flex absolute top-32 right-0 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
+              className="rounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-10 sm:top-32 -right-10 sm:right-0 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
             />
           </div>
 
@@ -74,11 +74,11 @@ export const SuccessSection = () => {
         {/* Card 2 */}
         <div className="group cursor-pointer" data-aos="fade-down-left"
       data-aos-duration="1500">
-          <div className="bg-[#fdc8dc] relative rounded-xl h-[350px] pt-8 flex flex-col items-start overflow-hidden transition-shadow duration-300 hover:shadow-2xl">
+          <div className="bg-[#fdc8dc] relative rounded-xl h-[250px] sm:h-[350px] pt-8 flex flex-col items-start overflow-hidden transition-shadow duration-300 hover:shadow-2xl">
             <img
               src="/screen2.png"
               alt="Shopify Payment 1"
-              className="rounded-lg ml-auto w-[390px] h-[500px] flex absolute top-32 right-0 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
+              className="rounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-10 sm:top-32 -right-10 sm:right-0 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
             />
           </div>
 
@@ -95,11 +95,11 @@ export const SuccessSection = () => {
         {/* Card 3 */}
         <div className="group cursor-pointer" data-aos="fade-up-right"
       data-aos-duration="1500">
-          <div className="bg-[#fcaeca] relative rounded-xl h-[350px] pt-8 flex flex-col items-start overflow-hidden transition-shadow duration-300 hover:shadow-2xl">
+          <div className="bg-[#fcaeca] relative rounded-xl h-[250px] sm:h-[350px] pt-8 flex flex-col items-start overflow-hidden transition-shadow duration-300 hover:shadow-2xl">
             <img
               src="/screen2.png"
               alt="Shopify Payment 1"
-              className="rounded-lg ml-auto w-[390px] h-[500px] flex absolute top-32 right-0 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
+              className="rounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-10 sm:top-32 -right-10 sm:right-0 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
             />
           </div>
 
@@ -116,11 +116,11 @@ export const SuccessSection = () => {
         {/* Card 4 */}
         <div className="group cursor-pointer" data-aos="fade-up-left"
       data-aos-duration="1500"> 
-          <div className="bg-[#c0e0fc] relative rounded-xl h-[350px] pt-8 flex flex-col items-start overflow-hidden transition-shadow duration-300 hover:shadow-2xl">
+          <div className="bg-[#c0e0fc] relative rounded-xl h-[250px] sm:h-[350px] pt-8 flex flex-col items-start overflow-hidden transition-shadow duration-300 hover:shadow-2xl">
             <img
               src="/screen3.png"
               alt="Shopify Payment 1"
-              className="rounded-lg ml-auto w-[390px] h-[500px] flex absolute top-32 right-0 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
+              className="rrounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-10 sm:top-32 -right-10 sm:right-0 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
             />
           </div>
 

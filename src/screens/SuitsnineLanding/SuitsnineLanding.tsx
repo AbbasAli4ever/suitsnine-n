@@ -31,7 +31,7 @@ export const SuitsnineLanding = (): JSX.Element => {
       <StepProcessSection />
       <TrustedSection />
       <TestimonialsSection />
-      <FooterSection /> 
+      <FooterSection />
     </div>
   );
 };
