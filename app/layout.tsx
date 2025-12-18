@@ -30,8 +30,11 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Suitsnine - Payment Processor Reserve Recovery",
-  description: "A Next.js project converted from Anima using the Shadcn UI library",
+  title: "Suitsnine - Payment Recovery Solutions",
+  description: "Suitsnine helps businesses recover lost payments efficiently and effectively.",
+  icons: {
+    icon: "/suitfav.png",
+  },
 };
 
 export default function RootLayout({
