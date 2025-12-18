@@ -1,1 +1,1 @@
-self.__REACT_LOADABLE_MANIFEST="{}"
+self.__REACT_LOADABLE_MANIFEST="{\"src/components/AOSInit.tsx -> aos\":{\"id\":\"src/components/AOSInit.tsx -> aos\",\"files\":[\"static/chunks/_app-pages-browser_node_modules_aos_dist_aos_js.js\"]}}"
