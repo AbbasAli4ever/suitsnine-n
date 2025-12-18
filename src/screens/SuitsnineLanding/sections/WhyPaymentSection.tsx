@@ -129,7 +129,7 @@ export const WhyPaymentSection = () => {
         <div className="text-center mb-10 sm:mb-16" data-aos="fade-up" data-aos-duration="1500">
           <TextFade direction="up">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-black tracking-[-1px]">
-              Why Payment <span style={{ fontFamily: '"Times New Roman", serif' }} className="italic bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent">
+              Why Payment <br className="block sm:hidden"/> <span style={{ fontFamily: '"Times New Roman", serif' }} className="italic bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent">
             Holds Happen?
           </span>
             </h1>
@@ -173,21 +173,21 @@ export const WhyPaymentSection = () => {
             <Card
                 className="rounded-2xl overflow-hidden shadow-lg
                            bg-gradient-to-r from-[#1F2C8F] to-[#090D29]
-                           min-h-[300px]
+                           min-h-[290px] sm:min-h-[300px]
                            lg:col-span-2 /* Double the width of C4 and C5 */
                            md:col-span-2 /* Span full width on medium screens for flow */
                            "
                            data-aos="fade-up-left" data-aos-duration="1500"
             >
-                <CardContent className="flex flex-col relative items-start p-4 sm:py-6 sm:px-10 text-white h-full justify-between">
+                <CardContent className="flex flex-col relative items-start py-6 px-4 sm:py-6 sm:px-10 text-white h-full justify-between">
                     <img
-                        className="mb-4 w-7 h-7 absolute top-2 left-4"
+                        className="mb-4 w-4 sm:w-7 h-7 absolute top-2 sm:top-2 left-1 sm:left-4"
                         alt="Highlight"
                         src="/623c9a18994efe262cd60313-highlight-03-svg.svg"
                     />
                     <TextFade direction="up">
-                      <div className="flex flex-col gap-2">
-                          <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight">
+                      <div className="flex flex-col gap-0 sm:gap-2">
+                          <h2 className="text-2xl sm:text-3xl font-semibold sm:font-extrabold leading-tight">
                               Recover Your Funds Fast & Guaranteed
                           </h2>
                           <p className="mt-4 text-base font-light opacity-90">
@@ -203,7 +203,7 @@ export const WhyPaymentSection = () => {
           iconAlt="arrow"
           iconWidth={24}
           iconHeight={24}
-          className="border-2 border-white"
+          className="border-[1px] sm:border-2 border-white"
         >
           Let Us help You
         </Button>

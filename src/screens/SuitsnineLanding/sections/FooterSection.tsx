@@ -19,22 +19,22 @@ export const FooterSection = () => {
       className="relative w-full bg-transparent"
       
     >
-      <div className="relative w-full bg-[#ffffff] pt-[147px] pb-[147px]">
-        <div className="max-w-[1440px] mx-auto px-[150px]">
+      <div className="relative w-full bg-[#ffffff] pt-12 sm:pt-20 md:pt-28 lg:pt-32 xl:pt-[147px] pb-12 sm:pb-20 md:pb-28 lg:pb-32 xl:pb-[147px]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12 lg:px-20 xl:px-[150px]">
           <Card data-aos="fade-up"
-      data-aos-duration="1500" className="relative -mt-[294px] mb-[147px] rounded-[15px] shadow-[0px_19px_41px_#66c4db1a,0px_75px_75px_#66c4db17,0px_169px_101px_#66c4db0d,0px_301px_120px_#66c4db03,0px_470px_131px_transparent] bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)] border-0">
-            <CardContent className="flex flex-col items-center gap-9 px-[150px] py-[50px]">
+      data-aos-duration="1500" className="relative mt-10 sm:-mt-40 md:-mt-56 lg:-mt-64 xl:-mt-[294px] mb-12 sm:mb-20 md:mb-28 lg:mb-32 xl:mb-[147px] rounded-[15px] shadow-[0px_19px_41px_#66c4db1a,0px_75px_75px_#66c4db17,0px_169px_101px_#66c4db0d,0px_301px_120px_#66c4db03,0px_470px_131px_transparent] bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)] border-0">
+            <CardContent className="flex flex-col items-center gap-6 sm:gap-7 md:gap-8 lg:gap-9 xl:gap-9 px-6 sm:px-10 md:px-16 lg:px-24 xl:px-[150px] py-8 sm:py-10 md:py-12 lg:py-14 xl:py-[50px]">
               <TextFade direction="up">
-                <div className="flex flex-col items-center gap-[18px] w-full" data-aos="fade-up" data-aos-duration="1500">
-                  <div className="flex items-center justify-center w-full [font-family:'Inter',Helvetica] font-normal text-[#ffffff] text-[40.5px] leading-[40.5px]">
-                    <span className="font-bold tracking-[-0.33px] leading-[44.6px]">
+                <div className="flex flex-col items-center gap-3 sm:gap-4 md:gap-[18px] w-full" data-aos="fade-up" data-aos-duration="1500">
+                  <div className="flex flex-col sm:flex-row items-center justify-center w-full [font-family:'Inter',Helvetica] font-normal text-[#ffffff] text-center sm:text-left">
+                    <span className="font-bold text-2xl sm:text-3xl md:text-[32px] lg:text-[36px] xl:text-[40.5px] tracking-[-0.33px] leading-tight sm:leading-[44.6px]">
                       Have a project in mind?{" "}
                     </span>
-                    <span style={{ fontFamily: '"Times New Roman", serif' }} className="[font-family:'Times_New_Roman-BoldItalicMT',Helvetica] font-bold italic text-[56px] tracking-[-0.63px] leading-[61.6px]">
+                    <span style={{ fontFamily: '"Times New Roman", serif' }} className="[font-family:'Times_New_Roman-BoldItalicMT',Helvetica] font-bold italic text-3xl sm:text-4xl md:text-[44px] lg:text-[50px] xl:text-[56px] tracking-[-0.63px] leading-tight sm:leading-[61.6px]">
                       Let&#39;s Talk
                     </span>
                   </div>
-                  <p className="[font-family:'Inter',Helvetica] font-normal text-[#ffffff] text-[16.5px] text-center tracking-[0] leading-[27px]">
+                  <p className="[font-family:'Inter',Helvetica] font-normal text-[#ffffff] text-sm sm:text-base md:text-[16.5px] text-center tracking-[0] leading-6 sm:leading-7 md:leading-[27px]">
                     We help vendors reduce losses, strengthen cash flow, and
                     protect revenue.
                   </p>
@@ -55,27 +55,27 @@ export const FooterSection = () => {
             </CardContent>
           </Card>
 
-          <div className="flex flex-col gap-[45px]">
-            <div className="flex items-start gap-[434.25px]">
-              <div className="flex items-center gap-[5.08px]">
+          <div className="flex flex-col gap-8 sm:gap-10 md:gap-12 xl:gap-[45px]">
+            <div className="flex flex-col lg:flex-row items-start gap-8 sm:gap-10 md:gap-16 lg:gap-20 xl:gap-[434.25px]">
+              <div className="flex items-center gap-[5.08px] w-full lg:w-auto justify-start lg:justify-start">
                 <img
-                  className="w-full h-auto"
+                  className="w-48 sm:w-40 md:w-48 lg:w-auto h-auto"
                   alt="Suitsnine"
-                  src="/suitsLogo.png"
+                  src="/logo.svg"
                   data-aos="fade-up"
       data-aos-duration="1500"
                 />
               </div>
 
-              <div className="flex items-start justify-around gap-36 flex-1">
-                <div className="flex items-start justify-between flex-1">
-                  <nav className="w-[149px]" data-aos="fade-up"
+              <div className="flex flex-col sm:flex-row items-start justify-center sm:justify-around gap-8 sm:gap-12 md:gap-20 lg:gap-28 xl:gap-36 flex-1 w-full">
+                <div className="flex flex-col sm:flex-row items-start justify-between sm:justify-start gap-8 sm:gap-12 md:gap-16 lg:gap-20 flex-1 w-full sm:w-auto">
+                  <nav className="w-full sm:w-[149px]" data-aos="fade-up"
       data-aos-duration="1200">
                     <TextFade direction="up">
-                      <h3 className="[font-family:'Inter',Helvetica] font-bold text-headings text-2xl tracking-[0] leading-[27px] whitespace-nowrap mb-[31px]">
+                      <h3 className="[font-family:'Inter',Helvetica] font-bold text-headings text-2xl sm:text-2xl tracking-[0] leading-[27px] mb-4 sm:mb-6 md:mb-[31px]">
                         Useful Links
                       </h3>
-                      <ul className="[font-family:'Inter',Helvetica] font-normal text-headings text-base tracking-[0.40px] leading-[46.5px]">
+                      <ul className="[font-family:'Inter',Helvetica] font-normal text-headings text-md sm:text-base tracking-[0.40px] leading-8 sm:leading-10 md:leading-[46.5px]">
                         {usefulLinks.map((link, index) => (
                           <li key={index}>{link}</li>
                         ))}
@@ -83,13 +83,13 @@ export const FooterSection = () => {
                     </TextFade>
                   </nav>
 
-                  <nav className="w-[149px]" data-aos="fade-up"
+                  <nav className="w-full sm:w-[149px]" data-aos="fade-up"
       data-aos-duration="1500">
                     <TextFade direction="up">
-                      <h3 className="[font-family:'Inter',Helvetica] font-bold text-headings text-2xl tracking-[0] leading-[27px] whitespace-nowrap mb-[31px]">
+                      <h3 className="[font-family:'Inter',Helvetica] font-bold text-headings text-2xl sm:text-2xl tracking-[0] leading-[27px] mb-4 sm:mb-6 md:mb-[31px]">
                         Help
                       </h3>
-                      <ul className="[font-family:'Inter',Helvetica] font-normal text-headings text-base tracking-[0.40px] leading-[46.5px]">
+                      <ul className="[font-family:'Inter',Helvetica] font-normal text-headings text-md sm:text-base tracking-[0.40px] leading-8 sm:leading-10 md:leading-[46.5px]">
                         {helpLinks.map((link, index) => (
                           <li key={index}>{link}</li>
                         ))}
@@ -97,13 +97,13 @@ export const FooterSection = () => {
                     </TextFade>
                   </nav>
 
-                  <nav className="w-[83px]" data-aos="fade-up"
+                  <nav className="w-full sm:w-[83px]" data-aos="fade-up"
       data-aos-duration="1800">
                     <TextFade direction="up">
-                      <h3 className="[font-family:'Inter',Helvetica] font-bold text-headings text-2xl tracking-[0] leading-[27px] whitespace-nowrap mb-[31px]">
+                      <h3 className="[font-family:'Inter',Helvetica] font-bold text-headings text-xl sm:text-2xl tracking-[0] leading-[27px] mb-4 sm:mb-6 md:mb-[31px]">
                         Social
                       </h3>
-                      <ul className="[font-family:'Inter',Helvetica] font-normal text-headings text-base tracking-[0.40px] leading-[46.5px]">
+                      <ul className="[font-family:'Inter',Helvetica] font-normal text-headings text-md sm:text-base tracking-[0.40px] leading-8 sm:leading-10 md:leading-[46.5px]">
                         {socialLinks.map((link, index) => (
                           <li key={index}>{link}</li>
                         ))}
@@ -115,9 +115,9 @@ export const FooterSection = () => {
             </div>
 
             <div className="relative">
-              <Separator className="mb-[33px]" />
+              <Separator className="mb-6 sm:mb-8 md:mb-[33px]" />
               <TextFade direction="up">
-                <p className="[font-family:'Inter',Helvetica] font-normal text-[15px] leading-[15px]">
+                <p className="[font-family:'Inter',Helvetica] font-normal text-xs sm:text-sm md:text-[15px] leading-tight sm:leading-[15px] text-center lg:text-left">
                   <span className="text-[#00021d] tracking-[0] leading-[22.5px]">
                     © 2
                   </span>

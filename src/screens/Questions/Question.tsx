@@ -179,7 +179,7 @@ export const Question = (): JSX.Element => {
       {
         x: "-100%",
         opacity: 0,
-        duration: 2,
+        duration: 1,
         ease: "power2.inOut",
       },
       0
@@ -191,7 +191,7 @@ export const Question = (): JSX.Element => {
       {
         x: "-100%",
         opacity: 0,
-        duration: 2,
+        duration: 1,
         ease: "power2.inOut",
       },
       0
@@ -201,7 +201,7 @@ export const Question = (): JSX.Element => {
     tl.fromTo(
       nextQ,
       { x: "100%", opacity: 0 },
-      { x: 0, opacity: 1, duration: 2, ease: "power2.inOut" },
+      { x: 0, opacity: 1, duration: 1, ease: "power2.inOut" },
       0
     );
 
@@ -209,7 +209,7 @@ export const Question = (): JSX.Element => {
     tl.fromTo(
       nextA,
       { x: "100%", opacity: 0 },
-      { x: 0, opacity: 1, duration: 2, ease: "power2.inOut" },
+      { x: 0, opacity: 1, duration: 1, ease: "power2.inOut" },
       0
     );
 
@@ -533,7 +533,7 @@ export const Question = (): JSX.Element => {
               <h3 className="text-xl font-bold mt-10">Congratulations!</h3>
 
               <div className="percentage-number text-[60px] font-bold ">
-                14%
+                99%
               </div>
 
               <p className="text-lg text-gray-700 mb-4">

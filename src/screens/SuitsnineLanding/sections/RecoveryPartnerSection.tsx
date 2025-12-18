@@ -13,7 +13,7 @@ import Image from 'next/image';
 const HAPPY_CUSTOMERS_VALUES = [141, 257, 389, 512, 673];
 const SUCCESS_RATE_VALUES = [14, 28, 42, 56, 70];
 // Placeholder for the image source. Replace 'placeholder-image.jpg' with the actual path.
-const IMAGE_SRC = "/subtract.png"; 
+const IMAGE_SRC = "/Subtract.png"; 
 
 export const RecoveryPartnerSection = () => {
   const [currentCustomerValue, setCurrentCustomerValue] = useState(0);
@@ -46,12 +46,12 @@ export const RecoveryPartnerSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
           {/* --- LEFT COLUMN: Text and Stats --- */}
-          <div className="flex flex-col gap-8 order-2 lg:order-1" data-aos="fade-right" data-aos-duration="1500">
+          <div className="flex flex-col gap-0 sm:gap-8 order-1" data-aos="fade-right" data-aos-duration="1500">
 
             {/* Heading */}
             <TextFade direction="up">
               <div className="mb-4">
-                <h2 className="text-5xl md:text-6xl font-extrabold text-black leading-tight">
+                <h2 className="text-4xl md:text-6xl font-semibold sm:font-extrabold text-black leading-[35px] sm:leading-tight">
                   We're Your
                   <br />
                   Trusted <span style={{ fontFamily: '"Times New Roman", serif' }} className="italic bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent">
@@ -65,7 +65,7 @@ export const RecoveryPartnerSection = () => {
 
             {/* Body Paragraph */}
             <TextFade direction="up">
-              <p className="text-gray-600 text-lg leading-relaxed">
+              <p className="text-[#5c6573] text-lg leading-tight sm:leading-relaxed">
                 Recovering your hard-earned money shouldn&apos;t be a struggle.
                 Whether it&apos;s Amazon, Stripe, PayPal, or other platforms, we
                 specializ in getting your funds back quickly and efficiently.
@@ -75,19 +75,19 @@ export const RecoveryPartnerSection = () => {
             </TextFade>
 
             {/* Stats Container (Flex for mobile, simple grid for desktop) */}
-            <div className="flex flex-col sm:flex-row gap-8 sm:gap-16 pt-4">
+            <div className="flex flex-row gap-8 sm:gap-16 pt-4">
 
               {/* Stat 1: Happy Customers */}
               <TextFade direction="up">
-                <div className="flex flex-col gap-2">
-                  <span className="text-6xl font-bold text-gray-900 tracking-tighter">
+                <div className="flex flex-col gap-0 sm:gap-2">
+                  <span className="text-4xl sm:text-6xl font-semibold sm:font-bold text-gray-900 tracking-tighter">
                     <NumberFlow
                       value={HAPPY_CUSTOMERS_VALUES[currentCustomerValue]}
                       format={{ notation: 'compact' }}
                       trend={1}
                     />+
                   </span>
-                  <p className="text-xl font-medium text-gray-900">
+                  <p className="text-lg sm:text-xl font-normal sm:font-medium text-gray-900">
                     Happy Customers
                   </p>
                   <p className="text-base text-gray-500">
@@ -98,15 +98,15 @@ export const RecoveryPartnerSection = () => {
 
               {/* Stat 2: Success Rate */}
               <TextFade direction="up">
-                <div className="flex flex-col gap-2">
-                  <span className="text-6xl font-bold text-gray-900 tracking-tighter">
+                <div className="flex flex-col gap-0 sm:gap-2">
+                  <span className="text-4xl sm:text-6xl font-semibold sm:font-bold text-gray-900 tracking-tighter">
                     <NumberFlow
                       value={SUCCESS_RATE_VALUES[currentRateValue]}
                       format={{ notation: 'compact' }}
                       trend={1}
                     />%
                   </span>
-                  <p className="text-xl font-medium text-gray-900">
+                  <p className="text-lg sm:text-xl font-normal sm:font-medium text-gray-900">
                     Success rate
                   </p>
                   <p className="text-base text-gray-500">
@@ -133,12 +133,12 @@ export const RecoveryPartnerSection = () => {
                 width={550}
                 height={550}
                 className="w-full h-full object-contain rounded-lg"
-                style={{ minHeight: '400px', maxHeight: '550px' }}
+                style={{ minWidth:"343px", minHeight: '400px', maxHeight: '550px' }}
                 priority
               />
               
               {/* Button Overlay (Positioned based on image) */}
-              <div className="absolute bottom-0 left-[75px] transform -translate-x-1/4">
+              <div className="absolute -bottom-1 sm:bottom-0 left-[33px] sm:left-[75px] transform -translate-x-1/4">
                <Button
           variant="orange"
           size="xl"
@@ -146,6 +146,7 @@ export const RecoveryPartnerSection = () => {
           iconAlt="arrow"
           iconWidth={24}
           iconHeight={24}
+          className="scale-75 sm:scale-100"
         >
           Let Us help You
         </Button>

@@ -14,7 +14,7 @@ const processSteps = [
     title: "Intake & Authorization",
     description:
       "Complete our intake form and sign a Power of Attorney to allow our legal team to represent you effectively.",
-    image: "/frame-2147224638.svg",
+    image: "/tick.png",
   },
   {
     title: "Compliance First",
@@ -209,37 +209,37 @@ export const StepProcessSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="flex flex-col w-full py-40 justify-center mx-auto  items-center relative"
-      
+      className="flex flex-col w-full -mt-[200px] pb-16 md:py-24 lg:py-32 xl:py-40 justify-center mx-auto items-center relative"
+
     >
       <div className="relative w-full">
-        <div className="flex flex-col w-full max-w-[1140px] items-start gap-6 mx-auto h-[20%]  px-4">
-          <div className="flex flex-col items-center gap-4 relative w-full" data-aos="fade-up" data-aos-duration="1500">
-            <TextFade direction="up">
-              <h2 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-center">
-                Our simple 7{" "}
+        <div className="flex flex-col w-full max-w-[1140px] justify-end sm:justify-start items-center sm:items-start gap-4 md:gap-6 mx-auto pt-[340px] sm:pt-[150px] h-[20%] px-4">
+          <div className="relative w-full" data-aos="fade-up" data-aos-duration="1500">
+            <TextFade className="flex flex-col items-center gap-3 md:gap-4 relative w-full" direction="up">
+              <h2 className="text-4xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-center leading-[30px] sm:leading-normal">
+                Our simple 7{" "}<br className="block sm:hidden"/>
                <span style={{ fontFamily: '"Times New Roman", serif' }} className="italic bg-gradient-to-r from-[#683fd9] to-[#893ed4] bg-clip-text text-transparent">
             step process
           </span>
               </h2>
-              <p className="relative w-full mt-[-1.00px] [font-family:'Inter',Helvetica] font-normal text-body-text text-lg text-center tracking-[0] leading-7">
+              <p className="relative w-full mt-[-1.00px] [font-family:'Inter',Helvetica] font-normal text-body-text text-base md:text-lg text-center tracking-[0] leading-6 md:leading-7">
                 How Suitsnine Solutions Works
               </p>
             </TextFade>
           </div>
         </div>
 
-        <div className="flex justify-center items-start gap-[50px] px-4 py-[5%]">
-          <div className="inline-flex h-[210px] items-center relative">
-            <div className="relative w-fit [font-family:'Open_Sans',Helvetica] font-normal text-headings text-[58.6px] text-center tracking-[-2.34px] leading-[normal] whitespace-nowrap">
+        <div className="flex flex-col md:flex-row justify-center items-center md:items-center gap-6 md:gap-8 lg:gap-12 xl:gap-[50px] px-4 py-8 md:py-12 lg:py-16 xl:py-[5%]">
+          <div className="inline-flex h-[30px] md:h-[150px] lg:h-[180px] xl:h-[210px] items-center relative">
+            <div className="relative w-fit [font-family:'Open_Sans',Helvetica] font-normal text-headings text-[56px] md:text-[42px] lg:text-[50px] xl:text-[58.6px] text-center tracking-[-1.5px] md:tracking-[-1.8px] lg:tracking-[-2.1px] xl:tracking-[-2.34px] leading-[normal] whitespace-nowrap">
               /
             </div>
 
-            <div className="relative w-[72px] h-[45px] ">
-              <div className="flex flex-col w-[72px] items-center gap-[21px] relative">
+            <div className="relative w-[50px] md:w-[58px] lg:w-[65px] xl:w-[72px]">
+              <div className="flex flex-col w-full items-center gap-[15px] md:gap-[18px] lg:gap-[20px] xl:gap-[21px] relative">
                 <div
                   ref={stepNumberRef}
-                  className="self-stretch font-normal text-headings text-[58.6px] tracking-[-2.34px] leading-[normal] relative [font-family:'Inter',Helvetica] text-center"
+                  className="self-stretch font-normal text-headings text-[56px] md:text-[42px] lg:text-[50px] xl:text-[58.6px] tracking-[-1.5px] md:tracking-[-1.8px] lg:tracking-[-2.1px] xl:tracking-[-2.34px] leading-[normal] relative [font-family:'Inter',Helvetica] text-center"
                 >
                   01
                 </div>
@@ -247,12 +247,12 @@ export const StepProcessSection = () => {
             </div>
           </div>
 
-          <div className="relative w-[250px] h-[400px]">
+          <div className="relative  w-[180px] h-[200px] sm:w-[200px] sm:h-[320px] md:w-[220px] md:h-[350px] lg:w-[240px] lg:h-[380px] xl:w-[250px] xl:h-[400px]">
             {processSteps.map((step, index) => (
               <img
                 key={index}
                 ref={(el) => (imageRefs.current[index] = el)}
-                className="absolute object-contain top-0 left-0"
+                className="absolute object-contain top-0 left-0 w-full h-full"
                 alt={`Frame ${index + 1}`}
                 src={step.image}
                 style={{ willChange: 'transform, opacity' }}
@@ -260,19 +260,19 @@ export const StepProcessSection = () => {
             ))}
           </div>
 
-          <div className="relative w-[550px] h-[400px]">
+          <div className="relative flex flex-col items-center justify-center w-full sm:w-[400px] md:w-[420px] lg:w-[480px] xl:w-[550px] h-[200px] ">
             {processSteps.map((step, index) => (
               <div
                 key={index}
                 ref={(el) => (stepRefs.current[index] = el)}
-                className="flex flex-col w-[550px] items-start gap-6 absolute top-0 left-0"
+                className="flex h-auto my-auto flex-col w-full text-center sm:text-start items-center justify-center sm:items-start gap-4 md:gap-5 lg:gap-6 absolute top-0 left-0"
                 style={{ willChange: 'transform, opacity' }}
               >
-                <h3 className="relative w-full mt-[-1.00px] [font-family:'Inter',Helvetica] font-bold text-headings text-4xl tracking-[-0.72px] leading-[39.6px]">
+                <h3 className="relative w-full mt-[-1.00px] [font-family:'Inter',Helvetica] font-bold text-headings text-3xl sm:text-2xl md:text-3xl lg:text-3xl xl:text-4xl tracking-[-0.5px] md:tracking-[-0.6px] lg:tracking-[-0.68px] xl:tracking-[-0.72px] leading-[28px] sm:leading-[32px] md:leading-[36px] lg:leading-[38px] xl:leading-[39.6px]">
                   {step.title}
                 </h3>
 
-                <p className="relative w-full [font-family:'Inter',Helvetica] font-normal text-body-text text-lg tracking-[0] leading-7">
+                <p className="relative w-full [font-family:'Inter',Helvetica] font-normal text-body-text text-lg sm:text-base md:text-base lg:text-lg xl:text-lg tracking-[0] leading-6 md:leading-6 lg:leading-7">
                   {step.description}
                 </p>
               </div>
@@ -280,12 +280,12 @@ export const StepProcessSection = () => {
           </div>
         </div>
 
-        <div className="flex justify-center px-4 ">
+        <div className="flex justify-center px-4">
           <div className="w-full max-w-[1140px]">
-            <div className="w-full h-2 bg-[#f0f2ff]" />
+            <div className="w-full h-1.5 md:h-2 bg-[#f0f2ff]" />
             <div
               ref={progressBarRef}
-              className="h-2 bg-[linear-gradient(90deg,rgba(20,71,230,1)_0%,rgba(176,57,206,1)_100%)] -mt-2 transition-all"
+              className="h-1.5 md:h-2 bg-[linear-gradient(90deg,rgba(20,71,230,1)_0%,rgba(176,57,206,1)_100%)] -mt-1.5 md:-mt-2 transition-all"
               style={{ width: `${(1 / processSteps.length) * 100}%`, willChange: 'width' }}
             />
           </div>

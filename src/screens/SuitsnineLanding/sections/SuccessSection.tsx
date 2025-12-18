@@ -30,7 +30,7 @@ const caseStudies = [
 export const SuccessSection = () => {
   return (
     <section
-      className="flex flex-col w-full px-2 sm:px-0py-16 sm:py-40 justify-center mx-auto  items-center relative"
+      className="flex flex-col w-full px-2 sm:px-0 py-16 sm:py-40 justify-center mx-auto  items-center relative"
       
     >
       {/* Heading */}
@@ -49,7 +49,7 @@ export const SuccessSection = () => {
       </TextFade>
 
       {/* Grid */}
-      <div className="mt-14 grid grid-cols-1 md:grid-cols-2 w-full max-w-[1150px] gap-10">
+      <div className="mt-14 grid grid-cols-1 md:grid-cols-2 w-full max-w-[1150px] gap-5 sm:gap-10">
         {/* Card 1 */}
         <div className="group cursor-pointer" data-aos="fade-down-right"
       data-aos-duration="1500">
@@ -62,10 +62,10 @@ export const SuccessSection = () => {
           </div>
 
           <TextFade direction="up">
-            <h3 className="mt-4 font-semibold text-sm md:text-base">
+            <h3 className="mt-4 font-semibold text-base md:text-base">
               $550k Funding Hold Released
             </h3>
-            <p className="text-gray-600 text-xs md:text-sm">
+            <p className="text-gray-600 text-sm md:text-sm">
               Half a Mill Back to our Client
             </p>
           </TextFade>
@@ -83,10 +83,10 @@ export const SuccessSection = () => {
           </div>
 
           <TextFade direction="up">
-            <h3 className="mt-4 font-semibold text-sm md:text-base">
+            <h3 className="mt-4 font-semibold text-base md:text-base">
               $550k Funding Hold Released
             </h3>
-            <p className="text-gray-600 text-xs md:text-sm">
+            <p className="text-gray-600 text-sm md:text-sm">
               Half a Mill Back to our Client
             </p>
           </TextFade>
@@ -104,10 +104,10 @@ export const SuccessSection = () => {
           </div>
 
           <TextFade direction="up">
-            <h3 className="mt-4 font-semibold text-sm md:text-base">
+              <h3 className="mt-4 font-semibold text-base md:text-base">
               $550k Funding Hold Released
             </h3>
-            <p className="text-gray-600 text-xs md:text-sm">
+            <p className="text-gray-600 text-sm md:text-sm">
               Half a Mill Back to our Client
             </p>
           </TextFade>
@@ -125,10 +125,10 @@ export const SuccessSection = () => {
           </div>
 
           <TextFade direction="up">
-            <h3 className="mt-4 font-semibold text-sm md:text-base">
+            <h3 className="mt-4 font-semibold text-base md:text-base">
               $550k Funding Hold Released
             </h3>
-            <p className="text-gray-600 text-xs md:text-sm">
+            <p className="text-gray-600 text-sm md:text-sm">
               Half a Mill Back to our Client
             </p>
           </TextFade>

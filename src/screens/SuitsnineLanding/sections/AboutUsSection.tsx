@@ -114,10 +114,10 @@ export const AboutUsSection = () => {
               </h2>
             </TextFade>
 
-            <p ref={p1Ref} className="text-[28px] leading-[39px] text-[#40527b]"></p>
-            <p ref={p2Ref} className="text-[28px] leading-[39px] text-[#40527b]"></p>
+            <p ref={p1Ref} className="text-[17px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]"></p>
+            <p ref={p2Ref} className="text-[17px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]"></p>
 
-            <p className="text-[28px] leading-[39px] text-[#40527b]">
+            <p className="text-[17px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]">
               <span ref={p3Ref}></span>
             </p>
 
@@ -132,7 +132,7 @@ export const AboutUsSection = () => {
           <div className="w-full max-w-[1140px] relative group">
             <video
               ref={videoElementRef}
-              className="w-full h-auto rounded-[50px] shadow-2xl"
+              className="w-full h-auto rounded-xl sm:rounded-[50px] shadow-2xl"
               muted
               loop
               playsInline

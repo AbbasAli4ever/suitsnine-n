@@ -52,7 +52,7 @@ export  const PlatformsSection = () => {
 
   return (
     <section
-      className="w-full bg-transparent sm:bg-white py-5 sm:py-40 relative"
+      className="w-full bg-white py-5 sm:py-40 relative"
       
     >
       {/* Background Image */}
@@ -69,7 +69,8 @@ export  const PlatformsSection = () => {
 
       <div className="mx-auto backdrop-blur-[2px] text-center relative z-10">
         {/* Total Amount */}
-        <TextFade className="relative" direction="up">
+        <div className="relative" data-aos="fade-up"
+      data-aos-duration="1500">
           <h2 className="text-6xl md:text-[150px] font-semibold sm:font-bold " data-aos="fade-up"
       data-aos-duration="1500">
             <span
@@ -78,7 +79,7 @@ export  const PlatformsSection = () => {
                 backgroundImage: 'linear-gradient(180deg, #010e3b 50%, #9aa0b9 100%)'
               }}
             >
-              +$
+              $
             </span>
             <NumberFlow
               value={values[currentIndex]}
@@ -91,15 +92,15 @@ export  const PlatformsSection = () => {
                 backgroundImage: 'linear-gradient(180deg, #010e3b 50%, #9aa0b9 100%)'
               }}
             >
-              M
+              M+
             </span>
           </h2>
 
-          <p className="absolute -bottom-8 w-full left-1/2 transform -translate-x-1/2 text-gray-600 mt-3">
+          <p className="absolute -bottom-8 w-full left-1/2 transform -translate-x-1/2 text-gray-600 mt-3" >
             Funds recovered from the following list of platforms,<br className="hidden sm:block"/>
             We work with
           </p>
-        </TextFade>
+        </div>
 
         {/* Logo Grid - Mobile (2 columns, no animation) */}
         <div className="w-full h-auto mt-14 grid grid-cols-2 sm:hidden">
@@ -116,7 +117,7 @@ export  const PlatformsSection = () => {
             return (
               <div
                 key={index}
-                className={`py-5 px-14 flex items-center justify-center ${isMobileWhite ? "bg-white" : "bg-transparent"} border border-[#eeeffc]`}
+                className={`py-5 px-14 flex items-center justify-center ${isMobileWhite ? "bg-white" : "bg-[#f0f3ff]"} border border-[#eeeffc]`}
               >
                 <Image
                   src={logo}

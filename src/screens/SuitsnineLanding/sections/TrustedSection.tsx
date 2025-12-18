@@ -115,9 +115,9 @@ export  const TrustedSection = () => {
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Header Text */}
-        <div className="text-center mb-12" data-aos="fade-up" data-aos-duration="1500">
+        <div className="text-center mb-6 sm:mb-12" data-aos="fade-up" data-aos-duration="1500">
           <TextFade direction="up">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 leading-[30px] sm:leading-normal">
               Trusted by 300+<span style={{ fontFamily: '"Times New Roman", serif' }} className="italic bg-gradient-to-r from-[#683fd9] to-[#893ed4] bg-clip-text text-transparent"> Businesses</span>
             </h2>
             <p className="mt-3 text-lg text-gray-600">
@@ -170,7 +170,7 @@ export  const TrustedSection = () => {
           </div>
 
           {/* Column 2 - Moving Down */}
-          <div ref={column2Ref} className="overflow-hidden h-[700px] relative">
+          <div ref={column2Ref} className="hidden sm:block overflow-hidden h-[700px] relative">
             <div className="marquee-content flex flex-col gap-4">
               {/* Original content */}
               {businessImages.slice(3, 6).map((image) => (
@@ -210,7 +210,7 @@ export  const TrustedSection = () => {
           </div>
 
           {/* Column 3 - Moving Up */}
-          <div ref={column3Ref} className="overflow-hidden h-[700px] relative">
+          <div ref={column3Ref} className="hidden sm:block overflow-hidden h-[700px] relative">
             <div className="marquee-content flex flex-col gap-4">
               {/* Original content */}
               {businessImages.slice(6, 9).map((image) => (

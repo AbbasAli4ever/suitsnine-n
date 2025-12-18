@@ -24,7 +24,7 @@ export const SuitsnineLanding = (): JSX.Element => {
        <HeroSection />
       <PlatformsSection />
       <SuccessSection />
-      <WhyPaymentSection />
+       <WhyPaymentSection />
       <AboutUsSection />
       <AssessmentSection />
       <RecoveryPartnerSection />

@@ -43,14 +43,14 @@ const AssessmentSection = () => {
       >
 
         <div
-          className="relative w-full max-w-[990px] p-8 py-28 text-center text-white rounded-xl shadow-2xl bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)]"
+          className="relative w-full max-w-[990px] p-8 py-36 sm:py-28 text-center text-white rounded-xl shadow-2xl bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)]"
 
         >
 
           {/* --- Title Section --- */}
           <TextFade direction="up">
             <div className="mb-6">
-              <p style={{ fontFamily: '"Times New Roman", serif' }} className="text-4xl sm:text-5xl md:text-6xl italic font-serif font-bold mb-1">
+              <p style={{ fontFamily: '"Times New Roman", serif' }} className="text-3xl sm:text-5xl md:text-6xl italic font-serif font-bold mb-1">
                 Instant Fund Release
               </p>
 
@@ -58,7 +58,7 @@ const AssessmentSection = () => {
               {/* 'text-5xl' for large screens, 'sm:text-6xl' for mobile, 'font-extrabold' for weight.
                 The purple underline is simulated by the 'border-b-4' with a margin.
               */}
-              <h1 style={{ fontFamily: '"Times New Roman", serif' }} className="text-4xl sm:text-5xl md:text-6xl font-bold italic pb-2 mx-auto inline-block bg-gradient-to-r from-[#c5bfec] to-[#9090f5] bg-clip-text text-transparent px-4">
+              <h1 style={{ fontFamily: '"Times New Roman", serif' }} className="text-3xl sm:text-5xl md:text-6xl font-bold italic pb-2 mx-auto inline-block bg-gradient-to-r from-[#c5bfec] to-[#9090f5] bg-clip-text text-transparent px-4">
                 Assessment
               </h1>
             </div>
