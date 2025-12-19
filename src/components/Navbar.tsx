@@ -51,7 +51,9 @@ export const Navbar = (): JSX.Element => {
 
         {/* CTA Button */}
         <div className="flex items-center justify-center gap-2">
-          <Link href="/#contact">
+          <Link href="https://wa.me/447366162658"
+  target="_blank"
+  rel="noopener noreferrer">
             <button className="relative p-[2px] rounded-[99px] bg-[linear-gradient(90deg,#1F2C8F,#EE952D)] hover:opacity-90 transition-opacity">
               <span className="block rounded-[99px] bg-white px-4 py-2.5 text-black font-semibold text-base font-inter">
                 Let Us Help You
@@ -88,7 +90,11 @@ export const Navbar = (): JSX.Element => {
         </div>
 
         {/* CTA Button */}
-        <Link href="/#contact" onClick={closeMenu}>
+        <Link 
+  href="https://wa.me/447366162658"
+  target="_blank"
+  rel="noopener noreferrer"
+ onClick={closeMenu}>
           <button className="relative p-[2px] rounded-[99px] bg-[linear-gradient(90deg,#1F2C8F,#EE952D)] hover:opacity-90 transition-opacity">
             <span className="block rounded-[99px] bg-[#f0f3ff] px-3 py-2 sm:px-4 sm:py-2.5 text-black font-semibold text-sm sm:text-base font-inter whitespace-nowrap">
               Let Us Help You

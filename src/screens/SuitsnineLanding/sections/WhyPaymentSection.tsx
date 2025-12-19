@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image";
 import { TextFade } from "@/components/animation/TextFade"; 
+import Link from "next/link";
 
 // 1. Define the Interface for a Reason Card Object
 interface ReasonCardData {
@@ -12,6 +13,7 @@ interface ReasonCardData {
   iconWidth: string;
   iconHeight: string;
   animation?: string;
+  circleColor?: string;
 }
 
 const reasonCards: ReasonCardData[] = [ // Apply the type here
@@ -24,6 +26,7 @@ const reasonCards: ReasonCardData[] = [ // Apply the type here
     iconWidth: "w-[61px]",
     iconHeight: "h-[75px]",
     animation: "fade-down-right",
+    circleColor: "#FFFFFF",
   },
   {
     bgColor: "bg-[#fce7eb]",
@@ -34,6 +37,7 @@ const reasonCards: ReasonCardData[] = [ // Apply the type here
     iconWidth: "w-28",
     iconHeight: "h-[75px]",
     animation: "fade-down",
+    circleColor: "#f5aebc",
   },
   {
     bgColor: "bg-[#e3f0fe]",
@@ -44,6 +48,7 @@ const reasonCards: ReasonCardData[] = [ // Apply the type here
     iconWidth: "w-[68px]",
     iconHeight: "h-[75px]",
     animation: "fade-down-left",
+    circleColor: "#b6d7fa",
   },
   {
     bgColor: "bg-[#ffefe2]",
@@ -54,6 +59,7 @@ const reasonCards: ReasonCardData[] = [ // Apply the type here
     iconWidth: "w-[54px]",
     iconHeight: "h-[75px]",
     animation: "fade-up-right",
+    circleColor: "#D9BFFF",
   },
   {
     bgColor: "bg-[#e5f6e1]",
@@ -63,6 +69,7 @@ const reasonCards: ReasonCardData[] = [ // Apply the type here
     iconWidth: "w-[108px]",
     iconHeight: "h-[75px]",
     animation: "fade-up",
+    circleColor: "#D9BFFF",
   },
 ];
 
@@ -72,10 +79,11 @@ interface ReasonCardProps {
     index: number;
     spanClass?: string;
     animation?: string;
+    circleColor?: string;
 }
 
 // 3. Apply the type to the component
-const ReasonCard = ({ card, animation, index, spanClass = '' }: ReasonCardProps) => (
+const ReasonCard = ({ card, animation, circleColor,index, spanClass = '' }: ReasonCardProps) => (
     <Card
       key={index}
       // Added spanClass for explicit control in the bottom row
@@ -83,16 +91,17 @@ const ReasonCard = ({ card, animation, index, spanClass = '' }: ReasonCardProps)
       data-aos={animation}
       data-aos-duration="1500"
     >
-      <CardContent className="flex flex-col items-start gap-6 p-6 relative h-full">
+      <CardContent className="flex flex-col items-start gap-6 px-6 py-6 pb-6 sm:pb-14 relative h-full">
         {/* Decorative background shape */}
         {index < 3 && (
-        <div
-          className={`absolute w-[100%] h-[100%] bg-white rounded-full opacity-30 hidden md:block ${
+        <div style={{ backgroundColor: circleColor || '#FFFFFF' }}
+          className={`absolute w-[100%] h-[120%] rounded-full opacity-20 hidden md:block ${
             index < 3
-              ? 'top-[0%] left-[-60%]'
+              ? '-top-[10%] left-[-60%]'
               : 'top-[-30%] right-[-20%]'
           }`}
-        />)
+        />
+        )
         }
 
         <img
@@ -104,7 +113,7 @@ const ReasonCard = ({ card, animation, index, spanClass = '' }: ReasonCardProps)
 
         <TextFade direction="up">
           <div className="flex flex-col items-start gap-2 relative w-full z-10">
-            <h3 className="text-xl font-semibold text-[#364153] tracking-tight">
+            <h3 className="text-md font-semibold text-[#364153] tracking-tight">
               {card.title}
             </h3>
             <p className="text-sm text-[#364153] leading-relaxed">
@@ -123,10 +132,10 @@ export const WhyPaymentSection = () => {
       className="flex flex-col w-full justify-center items-center  bg-[url(/Rectangle34624548.png)]"
       
     >
-      <div className="relative w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-20 lg:py-40 ">
+      <div className="relative w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-20 lg:py-44 ">
       
         {/* Main Title Section */}
-        <div className="text-center mb-10 sm:mb-16" data-aos="fade-up" data-aos-duration="1500">
+        <div className="text-center mb-10 sm:mb-12" data-aos="fade-up" data-aos-duration="1500">
           <TextFade direction="up">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-black tracking-[-1px]">
               Why Payment <br className="block sm:hidden"/> <span style={{ fontFamily: '"Times New Roman", serif' }} className="italic bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent">
@@ -146,7 +155,7 @@ export const WhyPaymentSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
             {/* The types for card and index are now inferred from reasonCards: ReasonCardData[] */}
             {reasonCards.slice(0, 3).map((card: ReasonCardData, index: number) => (
-                <ReasonCard card={card} index={index} key={index} animation={card.animation}/>
+                <ReasonCard card={card} index={index} key={index} animation={card.animation} circleColor={card.circleColor}/>
             ))}
         </div>
 
@@ -196,6 +205,11 @@ export const WhyPaymentSection = () => {
                           </p>
                       </div>
                     </TextFade>
+                    <Link
+  href="https://wa.me/447366162658"
+  target="_blank"
+  rel="noopener noreferrer"
+>
                      <Button
           variant="orange"
           size="xl"
@@ -207,6 +221,7 @@ export const WhyPaymentSection = () => {
         >
           Let Us help You
         </Button>
+        </Link>
                 </CardContent>
             </Card>
         </div>

@@ -3,6 +3,7 @@ import React, { useState, useRef, useLayoutEffect } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 gsap.registerPlugin();
 
@@ -363,9 +364,9 @@ export const Question = (): JSX.Element => {
         className="w-full min-h-screen relative overflow-hidden bg-[linear-gradient(0deg,rgba(255,255,255,1)_0%,rgba(182,225,246,1)_100%)]"
       >
         {/* Background Images */}
-        <div className="absolute top-[-157px] -left-20 w-[1959px] h-[501px] opacity-30">
+        <div className="absolute top-[-100px] sm:top-[-157px] -left-10 sm:-left-20 w-[1959px] h-[501px] opacity-20 sm:opacity-30 overflow-hidden">
           <Image
-            className="left-20 w-[843px] h-[184px] absolute top-[157px] object-cover"
+            className="left-10 sm:left-20 w-[600px] sm:w-[843px] h-[130px] sm:h-[184px] absolute top-[100px] sm:top-[157px] object-cover"
             alt="Gradient background stripe"
             src="/image-657.png"
             width={843}
@@ -374,7 +375,7 @@ export const Question = (): JSX.Element => {
           />
 
           <Image
-            className="left-[510px] w-[1010px] h-[344px] absolute top-[157px] object-cover"
+            className="left-[300px] sm:left-[510px] w-[700px] sm:w-[1010px] h-[240px] sm:h-[344px] absolute top-[100px] sm:top-[157px] object-cover"
             alt="Gradient background stripe"
             src="/image-657.png"
             width={1010}
@@ -384,41 +385,41 @@ export const Question = (): JSX.Element => {
         </div>
 
         {/* Main Content */}
-        <div className="flex flex-col w-full mt-2 items-center px-4 py-4 gap-8">
+        <div className="flex flex-col w-full mt-2 items-center px-4 sm:px-6 lg:px-4 py-4 sm:py-6 lg:py-4 gap-6 sm:gap-8">
           {/* Progress Indicator */}
           <div className="flex flex-col w-full max-w-[1140px] items-start gap-2">
             <div className="inline-flex items-start">
-              <div className="[font-family:'Inter',Helvetica] font-normal text-black text-[58.6px] text-center tracking-[-2.34px] leading-[normal]">
+              <div className="[font-family:'Inter',Helvetica] font-normal text-black text-[36px] sm:text-[48px] lg:text-[58.6px] text-center tracking-[-1.5px] sm:tracking-[-2px] lg:tracking-[-2.34px] leading-[normal]">
                 /
                 <span ref={questionNumberRef}>01</span>
               </div>
             </div>
 
             {/* Progress Bar */}
-            <div className="w-full h-2 bg-[#f0f2ff] relative">
+            <div className="w-full h-1.5 sm:h-2 bg-[#f0f2ff] relative">
               <div
                 ref={progressBarRef}
-                className="h-2 bg-[linear-gradient(90deg,rgba(20,71,230,1)_0%,rgba(176,57,206,1)_100%)]"
+                className="h-1.5 sm:h-2 bg-[linear-gradient(90deg,rgba(20,71,230,1)_0%,rgba(176,57,206,1)_100%)]"
                 style={{ width: `${(0 / questions.length) * 100}%` }}
               />
             </div>
           </div>
 
           {/* Questions Container */}
-          <div className="relative w-full max-w-[691px] h-[110px]">
+          <div className="relative w-full max-w-[691px] min-h-[80px] sm:min-h-[100px] lg:min-h-[110px]">
             {questions.map((question, index) => (
               <div
                 key={index}
                 ref={(el) => (questionRefs.current[index] = el)}
-                className="absolute top-0 left-0 w-full flex flex-col items-center justify-center"
+                className="absolute top-0 left-0 w-full flex flex-col items-center justify-center px-2"
                 style={{ willChange: "transform, opacity" }}
               >
                 <div
                   style={{ fontFamily: '"Times New Roman", serif' }}
-                  className="flex flex-col items-center justify-center text-center text-[40px] md:text-[50px] lg:text-[56px] italic leading-[54px]"
+                  className="flex flex-col items-center justify-center text-center text-[28px] sm:text-[36px] md:text-[44px] lg:text-[50px] xl:text-[56px] italic leading-[1.2] sm:leading-[1.3] lg:leading-[54px]"
                 >
                   <span className="text-black">{question.blackText}</span>
-                  <span className="bg-[linear-gradient(90deg,rgba(20,71,230,1)_0%,rgba(176,57,206,1)_100%)] pb-5 [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent]">
+                  <span className="bg-[linear-gradient(90deg,rgba(20,71,230,1)_0%,rgba(176,57,206,1)_100%)] pb-3 sm:pb-4 lg:pb-5 [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent]">
                     {question.gradText}
                   </span>
                 </div>
@@ -427,7 +428,7 @@ export const Question = (): JSX.Element => {
           </div>
 
           {/* Answers Container */}
-          <div className="relative w-full max-w-[1080px] min-h-[400px]">
+          <div className="relative w-full max-w-[1080px] min-h-[300px] sm:min-h-[350px] lg:min-h-[400px]">
             {questions.map((question, qIndex) => (
               <div
                 key={qIndex}
@@ -438,13 +439,13 @@ export const Question = (): JSX.Element => {
                 {question.answerType === "grid" ? (
                   // Grid Options (Question 1)
                   <div className="w-full">
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-0">
                       {(question.answers as PlatformLogo[]).map(
                         (platform, index) => (
                           <div
                             key={index}
                             onClick={(e) => handleGridClick(platform, e)}
-                            className="relative flex h-[170px] items-center justify-center px-4 py-0 border-[0.93px] border-solid border-white transition-all duration-300 hover:scale-105 hover:bg-[#eaf6fc] hover:border-[#edeefc] hover:shadow-[0px_16px_36px_#45b0d30f,0px_66px_66px_#45b0d30d,0px_148px_89px_#45b0d308,0px_263px_105px_#45b0d303,0px_411px_115px_transparent] cursor-pointer overflow-hidden"
+                            className="relative flex h-[120px] sm:h-[140px] md:h-[160px] xl:h-[170px] items-center justify-center px-2 sm:px-3 md:px-4 py-0 border-[0.93px] border-solid border-white transition-all duration-300 hover:scale-105 hover:bg-[#eaf6fc] hover:border-[#edeefc] hover:shadow-[0px_16px_36px_#45b0d30f,0px_66px_66px_#45b0d30d,0px_148px_89px_#45b0d308,0px_263px_105px_#45b0d303,0px_411px_115px_transparent] cursor-pointer overflow-hidden active:scale-95"
                             style={{
                               backgroundColor:
                                 selectedOption === platform.name
@@ -457,7 +458,7 @@ export const Question = (): JSX.Element => {
                               alt={`${platform.name} logo`}
                               width={platform.width}
                               height={platform.height}
-                              className="object-contain"
+                              className="object-contain w-[70px] sm:w-[85px] md:w-[100px] xl:w-[116px] h-auto"
                             />
                           </div>
                         )
@@ -466,29 +467,30 @@ export const Question = (): JSX.Element => {
                   </div>
                 ) : (
                   // Multiple Choice Options (Questions 2-5)
-                  <div className="flex flex-col gap-4 max-w-[500px] w-full">
+                  <div className="flex flex-col gap-3 sm:gap-4 max-w-[500px] w-full px-2 sm:px-0">
                     {(question.answers as Answer[]).map((answer, idx) => (
                       <button
                         id={`answer-${answer.id}`}
                         key={answer.id}
                         onClick={() => handleMCClick(answer)}
                         className={`
-                          relative flex items-center gap-4 px-6 py-5
-                          rounded-[40px]
+                          relative flex items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4 sm:py-5
+                          rounded-[30px] sm:rounded-[40px]
                           ${idx % 2 === 0 ? 'bg-white' : 'bg-[#d4ebf5]'}
                           border border-transparent
                           hover:scale-105 hover:shadow-[0px_4px_16px_rgba(0,0,0,0.08)]
+                          active:scale-95
                           transition-all duration-300
                           ${selectedOption === answer.id ? "shadow-[0px_4px_20px_rgba(104,63,217,0.3)] border-[#683fd9]" : ""}
                         `}
                       >
                         {/* Numbered Circle */}
-                        <div className="flex items-center justify-center w-14 h-14 rounded-full bg-[#b6e1f6] text-black font-bold text-2xl flex-shrink-0 border-[3px] border-white">
+                        <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#b6e1f6] text-black font-bold text-xl sm:text-2xl flex-shrink-0 border-2 sm:border-[3px] border-white">
                           {idx + 1}
                         </div>
 
                         {/* Answer Text */}
-                        <span className="text-xl font-semibold text-black text-left flex-1">
+                        <span className="text-base sm:text-xl font-semibold text-black text-left flex-1">
                           {answer.text}
                         </span>
                       </button>
@@ -502,9 +504,9 @@ export const Question = (): JSX.Element => {
 
         {/* Waiting Screen */}
         {showWaiting && (
-          <div className="waiting-screen fixed inset-0 flex items-center justify-center bg-[linear-gradient(0deg,rgba(255,255,255,1)_0%,rgba(182,225,246,1)_100%)] z-50">
-            <div className="bg-white rounded-[40px] relative p-12 w-[700px] h-[370px] shadow-2xl max-w-2xl text-center mx-4 items-center justify-center flex flex-col">
-              <div className="w-[280px] absolute -top-[200px] left-1/2 -translate-x-1/2">
+          <div className="waiting-screen fixed inset-0 flex items-center justify-center bg-[linear-gradient(0deg,rgba(255,255,255,1)_0%,rgba(182,225,246,1)_100%)] z-50 px-4">
+            <div className="bg-white rounded-[30px] sm:rounded-[40px] relative p-6 sm:p-8 md:p-12 w-full max-w-[500px] sm:max-w-[600px] md:max-w-[700px] h-auto sm:h-[350px] md:h-[370px] shadow-2xl text-center items-center justify-center flex flex-col">
+              <div className="w-[180px] sm:w-[220px] md:w-[280px] absolute -top-[180px] sm:-top-[150px] md:-top-[200px] left-1/2 -translate-x-1/2">
                 <Image
                   src="/bear.png"
                   alt="Cookie Monster"
@@ -514,12 +516,12 @@ export const Question = (): JSX.Element => {
                 />
               </div>
               <h2
-                className="text-5xl md:text-6xl font-bold mt-10 italic"
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mt-6 sm:mt-8 md:mt-10 italic"
                 style={{ fontFamily: '"Times New Roman", serif' }}
               >
                 Wait a Bit
               </h2>
-              <p className="text-lg text-gray-600">
+              <p className="text-sm sm:text-base md:text-lg text-gray-600 px-2">
                 We are evaluating based on your provided data
               </p>
             </div>
@@ -528,20 +530,24 @@ export const Question = (): JSX.Element => {
 
         {/* Results Screen */}
         {showResults && (
-          <div className="results-screen fixed inset-0 flex items-center justify-center bg-[linear-gradient(0deg,rgba(255,255,255,1)_0%,rgba(182,225,246,1)_100%)] z-50">
-            <div className="results-card bg-white bg-[url('/resultBG.png')] bg-center bg-cover bg-no-repeat rounded-[40px] p-12 shadow-2xl w-[700px] h-[370px] text-center mx-4 ">
-              <h3 className="text-xl font-bold mt-10">Congratulations!</h3>
+          <div className="results-screen fixed inset-0 flex items-center justify-center bg-[linear-gradient(0deg,rgba(255,255,255,1)_0%,rgba(182,225,246,1)_100%)] z-50 px-4">
+            <div className="results-card bg-white bg-[url('/resultBG.png')] bg-center bg-cover bg-no-repeat rounded-[30px] sm:rounded-[40px] p-6 sm:p-8 md:p-12 shadow-2xl w-full max-w-[500px] sm:max-w-[600px] md:max-w-[700px] h-auto sm:h-[350px] md:h-[370px] text-center flex flex-col items-center justify-center">
+              <h3 className="text-base sm:text-lg md:text-xl font-bold mt-4 sm:mt-6 md:mt-10">Congratulations!</h3>
 
-              <div className="percentage-number text-[60px] font-bold ">
+              <div className="percentage-number text-[40px] sm:text-[50px] md:text-[60px] font-bold ">
                 99%
               </div>
 
-              <p className="text-lg text-gray-700 mb-4">
+              <p className="text-sm sm:text-base md:text-lg text-gray-700 mb-4 sm:mb-6 px-2">
                 chance your funds can be released.
                 <br />
                 Get in touch to make it happen!
               </p>
-
+<Link
+                            href="https://wa.me/447366162658"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
               <Button
           variant="orange"
           size="xl"
@@ -549,9 +555,11 @@ export const Question = (): JSX.Element => {
           iconAlt="arrow"
           iconWidth={24}
           iconHeight={24}
+          className="text-sm sm:text-base md:text-lg px-6 sm:px-8"
         >
           Contact Now
         </Button>
+        </Link>
             </div>
           </div>
         )}

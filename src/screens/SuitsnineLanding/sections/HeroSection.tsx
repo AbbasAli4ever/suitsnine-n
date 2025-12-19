@@ -5,6 +5,7 @@ import gsap from "gsap";
 import NumberFlow from '@number-flow/react'
 
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export const HeroSection = () => {
   const headingRef = useRef(null);
@@ -84,7 +85,7 @@ useEffect(() => {
 }, [customerValues.length, successRateValues.length]);
 
   return (
-    <section className="w-full max-w-[1440px] mx-auto pb-4 sm:pb-28 py-8 px-4 md:px-10 lg:px-20 relative overflow-hidden">
+    <section className="w-full max-w-[1440px] mx-auto pb-4 pt-12 sm:pb-28 py-8 px-4 md:px-10 lg:px-20 relative overflow-hidden">
       {/* Background dots image */}
       <Image
         src="/dots-bg.png"
@@ -98,7 +99,7 @@ useEffect(() => {
       {/* Floating badges */}
       <img
         src="/wise-badge.png"
-        className="hidden md:block absolute left-[220px] top-[340px] w-28 rotate-[0deg] z-10"
+        className="hidden md:block absolute left-[160px] top-[320px] w-28 rotate-[0deg] z-10"
       />
       <img
         src="/stripe-badge.png"
@@ -146,21 +147,21 @@ Fast
               alt=""
               width={40}
               height={40}
-              className="rounded-full border border-white object-cover"
+              className="rounded-full border border-white object-cover z-0"
             />
             <Image
               src="/person.jpg"
               alt=""
               width={40}
               height={40}
-              className="rounded-full border border-white object-cover"
+              className="rounded-full border border-white object-cover -z-1"
             />
             <Image
               src="/person.jpg"
               alt=""
               width={40}
               height={40}
-              className="rounded-full border border-white object-cover"
+              className="rounded-full border border-white object-cover -z-10"
             />
           </div>
           <div>
@@ -171,16 +172,22 @@ Fast
           </div>
         </div>
 
-        <Button
-          variant="orange"
-          size="xl"
-          icon="/buttonarrow.png"
-          iconAlt="arrow"
-          iconWidth={24}
-          iconHeight={24}
-        >
-          Let Us help You
-        </Button>
+        <Link
+  href="https://wa.me/447366162658"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+          <Button
+            variant="orange"
+            size="xl"
+            icon="/buttonarrow.png"
+            iconAlt="arrow"
+            iconWidth={24}
+            iconHeight={24}
+          >
+            Let Us help You
+          </Button>
+        </Link>
         <div className="flex flex-row gap-8">
         <div className="sm:hidden flex flex-col-reverse sm:flex-row text-center items-center gap-1 sm:gap-2">
           {/* Three overlapping avatars */}
@@ -233,8 +240,8 @@ Fast
       </div>
 
       {/* Bottom frames */}
-      <div className="flex justify-center items-center h-[300px] mt-0 sm:mt-[50px] ml-0 xl:ml-5 relative w-full z-10">
-        <div ref={frame1Ref} className="flex absolute top-0 -left-[240px] sm:left-[150px]">
+      <div className="flex justify-center items-start h-[300px] md:h-[350px] mt-0 sm:mt-[50px] ml-0 xl:ml-5 relative w-full z-10 overflow-visible sm:overflow-hidden">
+        <div ref={frame1Ref} className="flex absolute top-0 md:top-7 -left-[240px] sm:left-[150px]">
            <Image
             src="/Hero1.png"
             alt="frame2"
@@ -244,7 +251,7 @@ Fast
           />
         </div>
 
-        <div ref={frame2Ref} className="flex absolute top-[30px] left-1/2 translate-x-[-50%] w-[250px] sm:w-[280px]">
+        <div ref={frame2Ref} className="flex absolute top-[30px] md:top-[58px] left-1/2 translate-x-[-50%] w-[250px] sm:w-[280px]">
           <Image
             src="/Hero2.png"
             alt="frame2"
@@ -254,7 +261,7 @@ Fast
           />
         </div>
 
-        <div ref={frame3Ref} className="flex absolute top-0 -right-[240px] sm:right-[150px]">
+        <div ref={frame3Ref} className="flex absolute top-0 md:top-7 -right-[240px] sm:right-[150px]">
            <Image
             src="/Hero3.png"
             alt="frame2"

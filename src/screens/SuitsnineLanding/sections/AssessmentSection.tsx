@@ -37,7 +37,7 @@ const AssessmentSection = () => {
     <>
       {/* Outer container for padding and light background color (matching the image's background) */}
       <section
-        className="flex items-center max-w-[1440px] mx-auto justify-center min-h-screen p-4 sm:p-8 bg-[#f0f3ff]"
+        className="flex items-center max-w-[1440px] mt-0 sm:mt-14 mx-auto justify-center min-h-screen p-4 sm:p-8 bg-[#f0f3ff]"
         data-aos="fade-up"
         data-aos-duration="1500"
       >
@@ -49,7 +49,7 @@ const AssessmentSection = () => {
 
           {/* --- Title Section --- */}
           <TextFade direction="up">
-            <div className="mb-6">
+            <div className="mb-6 sm:mb-2">
               <p style={{ fontFamily: '"Times New Roman", serif' }} className="text-3xl sm:text-5xl md:text-6xl italic font-serif font-bold mb-1">
                 Instant Fund Release
               </p>
@@ -58,7 +58,7 @@ const AssessmentSection = () => {
               {/* 'text-5xl' for large screens, 'sm:text-6xl' for mobile, 'font-extrabold' for weight.
                 The purple underline is simulated by the 'border-b-4' with a margin.
               */}
-              <h1 style={{ fontFamily: '"Times New Roman", serif' }} className="text-3xl sm:text-5xl md:text-6xl font-bold italic pb-2 mx-auto inline-block bg-gradient-to-r from-[#c5bfec] to-[#9090f5] bg-clip-text text-transparent px-4">
+              <h1 style={{ fontFamily: '"Times New Roman", serif' }} className="text-3xl sm:text-5xl md:text-6xl font-bold italic pb-2 sm:pb-0 mx-auto inline-block bg-gradient-to-r from-[#c5bfec] to-[#9090f5] bg-clip-text text-transparent px-4">
                 Assessment
               </h1>
             </div>

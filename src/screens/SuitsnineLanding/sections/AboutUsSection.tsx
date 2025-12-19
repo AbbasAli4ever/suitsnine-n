@@ -4,6 +4,8 @@ import React, { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TextFade } from "@/components/animation/TextFade";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -99,10 +101,10 @@ export const AboutUsSection = () => {
     <section
       ref={sectionRef}
       id="about"
-      className="w-full bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)] h-screen"
+      className="w-full bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)] h-screen xl:h-[1200px]"
     >
-      <div className="relative w-full max-w-[1440px] mx-auto h-screen flex items-center justify-center overflow-hidden">
-      <div className="w-full h-full  relative">
+      <div className="relative w-full max-w-[1440px] mx-auto h-screen xl:h-[1200px] flex items-center justify-center overflow-hidden">
+      <div className="w-full h-full relative pb-0 sm:pb-[100px] ">
         {/* Content that slides up */}
         <div
           ref={contentRef}
@@ -111,15 +113,15 @@ export const AboutUsSection = () => {
           <div className="w-full max-w-[1140px] flex flex-col gap-6" data-aos="fade-up" data-aos-duration="1500">
 
             <TextFade direction="up">
-              <h2 className="text-center text-[54px] font-bold text-white">
+              <h2 className="text-center sm:text-start text-[54px] font-bold text-white">
                 About Us
               </h2>
             </TextFade>
 
-            <p ref={p1Ref} className="text-[17px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]"></p>
-            <p ref={p2Ref} className="text-[17px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]"></p>
+            <p ref={p1Ref} className="font-sans font-normal text-[17px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]"></p>
+            <p ref={p2Ref} className="font-sans font-normal text-[17px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]"></p>
 
-            <p className="text-[17px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]">
+            <p className="font-sans font-normal text-[17px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]">
               <span ref={p3Ref}></span>
             </p>
 
@@ -129,7 +131,7 @@ export const AboutUsSection = () => {
         {/* Video that comes from bottom */}
         <div
           ref={videoRef}
-          className="absolute inset-0 flex justify-center items-center px-4"
+          className="absolute inset-0 flex flex-col gap-8 justify-center items-center px-4"
         >
           <div className="w-full max-w-[1140px] relative group">
             <video
@@ -177,6 +179,23 @@ export const AboutUsSection = () => {
               )}
             </button>
           </div>
+          <Link
+  href="https://wa.me/447366162658"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+          <Button
+          variant="orange"
+          size="xl"
+          icon="/buttonarrow.png"
+          iconAlt="arrow"
+          iconWidth={24}
+          iconHeight={24}
+          className="border-[1px] sm:border-2 border-white"
+        >
+          Let Us help You
+        </Button>
+        </Link>
         </div>
       </div>
       </div>

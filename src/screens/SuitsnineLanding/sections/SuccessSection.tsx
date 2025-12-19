@@ -57,7 +57,7 @@ export const SuccessSection = () => {
             <img
               src="/screen1.png"
               alt="Shopify Payment 1"
-              className="rounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-10 sm:top-32 -right-10 sm:right-0 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
+              className="rounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-10 sm:top-32 -right-10 sm:-right-5 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
             />
           </div>
 
@@ -78,16 +78,16 @@ export const SuccessSection = () => {
             <img
               src="/screen2.png"
               alt="Shopify Payment 1"
-              className="rounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-10 sm:top-32 -right-10 sm:right-0 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
+              className="rounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-10 sm:top-32 -right-10 sm:-right-5 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
             />
           </div>
 
           <TextFade direction="up">
             <h3 className="mt-4 font-semibold text-base md:text-base">
-              $550k Funding Hold Released
+              $900k Funding Hold Released
             </h3>
             <p className="text-gray-600 text-sm md:text-sm">
-              Half a Mill Back to our Client
+              Funds Returned Back
             </p>
           </TextFade>
         </div>
@@ -99,16 +99,16 @@ export const SuccessSection = () => {
             <img
               src="/screen2.png"
               alt="Shopify Payment 1"
-              className="rounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-10 sm:top-32 -right-10 sm:right-0 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
+              className="rounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-10 sm:top-32 -right-10 sm:-right-5 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
             />
           </div>
 
           <TextFade direction="up">
               <h3 className="mt-4 font-semibold text-base md:text-base">
-              $550k Funding Hold Released
+              $900k Funding Hold Released
             </h3>
             <p className="text-gray-600 text-sm md:text-sm">
-              Half a Mill Back to our Client
+              Funds Returned Back
             </p>
           </TextFade>
         </div>
@@ -120,16 +120,16 @@ export const SuccessSection = () => {
             <img
               src="/screen3.png"
               alt="Shopify Payment 1"
-              className="rrounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-10 sm:top-32 -right-10 sm:right-0 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
+              className="rrounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-10 sm:top-32 -right-10 sm:-right-5 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
             />
           </div>
 
           <TextFade direction="up">
             <h3 className="mt-4 font-semibold text-base md:text-base">
-              $550k Funding Hold Released
+              $135,000 Stripe Hold Released
             </h3>
             <p className="text-gray-600 text-sm md:text-sm">
-              Half a Mill Back to our Client
+              All Funds Returned
             </p>
           </TextFade>
         </div>

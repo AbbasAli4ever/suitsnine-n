@@ -7,6 +7,7 @@ import NumberFlow from '@number-flow/react';
 import { useEffect, useState } from 'react';
 import { TextFade } from '@/components/animation/TextFade';
 import Image from 'next/image';
+import Link from "next/link";
 
 // The original scrolling numbers were complex for a static display,
 // so we'll use the static numbers visible in the image.
@@ -37,21 +38,21 @@ export const RecoveryPartnerSection = () => {
   return (
     // Outer section container
     <section
-      className="py-16 md:py-24 bg-white w-full"
+      className="py-16 md:py-36 bg-white w-full"
       data-aos="fade-up"
       data-aos-duration="1500"
     >
       <div className="container mx-auto px-4 max-w-7xl">
         {/* Main Grid: 1 column on small screens, 2 columns on large screens (lg) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-12 items-center">
 
           {/* --- LEFT COLUMN: Text and Stats --- */}
-          <div className="flex flex-col gap-0 sm:gap-8 order-1" data-aos="fade-right" data-aos-duration="1500">
+          <div className="flex flex-col gap-0 sm:gap-4 mt-10 order-1" data-aos="fade-right" data-aos-duration="1500">
 
             {/* Heading */}
             <TextFade direction="up">
               <div className="mb-4">
-                <h2 className="text-4xl md:text-6xl font-semibold sm:font-extrabold text-black leading-[35px] sm:leading-tight">
+                <h2 className="text-4xl md:text-5xl font-semibold sm:font-extrabold text-black leading-[35px] sm:leading-tight">
                   We're Your
                   <br />
                   Trusted <span style={{ fontFamily: '"Times New Roman", serif' }} className="italic bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent">
@@ -65,7 +66,7 @@ export const RecoveryPartnerSection = () => {
 
             {/* Body Paragraph */}
             <TextFade direction="up">
-              <p className="text-[#5c6573] text-lg leading-tight sm:leading-relaxed">
+              <p className="text-[#5c6573] w-full xl:w-[500px] text-md leading-tight sm:leading-relaxed">
                 Recovering your hard-earned money shouldn&apos;t be a struggle.
                 Whether it&apos;s Amazon, Stripe, PayPal, or other platforms, we
                 specializ in getting your funds back quickly and efficiently.
@@ -75,12 +76,12 @@ export const RecoveryPartnerSection = () => {
             </TextFade>
 
             {/* Stats Container (Flex for mobile, simple grid for desktop) */}
-            <div className="flex flex-row gap-8 sm:gap-16 pt-4">
+            <div className="flex flex-row gap-8 sm:gap-16">
 
               {/* Stat 1: Happy Customers */}
               <TextFade direction="up">
                 <div className="flex flex-col gap-0 sm:gap-2">
-                  <span className="text-4xl sm:text-6xl font-semibold sm:font-bold text-gray-900 tracking-tighter">
+                  <span className="text-4xl sm:text-5xl font-semibold sm:font-bold text-gray-900 tracking-tighter">
                     <NumberFlow
                       value={HAPPY_CUSTOMERS_VALUES[currentCustomerValue]}
                       format={{ notation: 'compact' }}
@@ -99,7 +100,7 @@ export const RecoveryPartnerSection = () => {
               {/* Stat 2: Success Rate */}
               <TextFade direction="up">
                 <div className="flex flex-col gap-0 sm:gap-2">
-                  <span className="text-4xl sm:text-6xl font-semibold sm:font-bold text-gray-900 tracking-tighter">
+                  <span className="text-4xl sm:text-5xl font-semibold sm:font-bold text-gray-900 tracking-tighter">
                     <NumberFlow
                       value={SUCCESS_RATE_VALUES[currentRateValue]}
                       format={{ notation: 'compact' }}
@@ -139,6 +140,11 @@ export const RecoveryPartnerSection = () => {
               
               {/* Button Overlay (Positioned based on image) */}
               <div className="absolute -bottom-1 sm:bottom-0 left-[33px] sm:left-[75px] transform -translate-x-1/4">
+              <Link
+  href="https://wa.me/447366162658"
+  target="_blank"
+  rel="noopener noreferrer"
+>
                <Button
           variant="orange"
           size="xl"
@@ -150,6 +156,7 @@ export const RecoveryPartnerSection = () => {
         >
           Let Us help You
         </Button>
+        </Link>
               </div>
             </div>
             

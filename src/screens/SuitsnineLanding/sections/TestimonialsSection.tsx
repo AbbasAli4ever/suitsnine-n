@@ -8,6 +8,7 @@ import {
 import { Button } from "../../../components/ui/button";
 import { Card, CardContent } from "../../../components/ui/card";
 import { TextFade } from "@/components/animation/TextFade";
+import Link from "next/link";
 
 
 const faqItems = [
@@ -41,7 +42,7 @@ export const TestimonialsSection = ()  => {
    
 
       <div className="relative w-full bg-[#f0f1ff]">
-        <div className="flex justify-center py-0 sm:py-[150px] px-4">
+        <div className="flex justify-center py-0 sm:pb-[100px] sm:pt-[0px] px-4">
           <div className="w-full max-w-[1290px] grid grid-cols-1 lg:grid-cols-2 gap-12 py-10 sm:py-40">
             <div className="flex flex-col items-start gap-8 lg:gap-10">
             {/* Title with two-line styling */}
@@ -54,6 +55,11 @@ export const TestimonialsSection = ()  => {
             </TextFade>
 
             {/* Orange Button */}
+            <Link
+              href="https://wa.me/447366162658"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
           <Button
           variant="orange"
           size="xl"
@@ -65,10 +71,11 @@ export const TestimonialsSection = ()  => {
         >
           Let Us help You
         </Button>
+        </Link>
 
 
         <div className="absolute -right-[140px] sm:right-auto top-[100px] sm:top-auto sm:relative w-[226px] h-[221px] ml-auto flex " data-aos="fade-up" data-aos-duration="1500">
-          <div className="absolute w-7 sm:w-10 h-7 sm:h-10 bg-[#ee952d] rounded-[40px]" />
+          <div className="absolute left-0 sm:-left-5 w-7 sm:w-10 h-7 sm:h-10 bg-[#ee952d] rounded-[40px]" />
 
           <div className="absolute w-[70px] sm:w-[91.15%] top-3 h-[70px] sm:h-[209px] bg-[url(/bubble-purple-png.png)] bg-cover bg-[50%_50%]" />
         </div>
