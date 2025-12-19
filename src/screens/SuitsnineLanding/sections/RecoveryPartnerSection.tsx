@@ -37,7 +37,7 @@ export const RecoveryPartnerSection = () => {
   return (
     // Outer section container
     <section
-      className="py-16 md:py-24 bg-white"
+      className="py-16 md:py-24 bg-white w-full"
       data-aos="fade-up"
       data-aos-duration="1500"
     >

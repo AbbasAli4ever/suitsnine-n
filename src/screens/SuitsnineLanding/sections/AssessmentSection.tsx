@@ -37,7 +37,7 @@ const AssessmentSection = () => {
     <>
       {/* Outer container for padding and light background color (matching the image's background) */}
       <section
-        className="flex items-center justify-center min-h-screen p-4 sm:p-8 bg-[#f0f3ff]"
+        className="flex items-center max-w-[1440px] mx-auto justify-center min-h-screen p-4 sm:p-8 bg-[#f0f3ff]"
         data-aos="fade-up"
         data-aos-duration="1500"
       >

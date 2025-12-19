@@ -84,7 +84,7 @@ useEffect(() => {
 }, [customerValues.length, successRateValues.length]);
 
   return (
-    <section className="w-full py-8 px-4 md:px-10 lg:px-20 relative overflow-hidden">
+    <section className="w-full max-w-[1440px] mx-auto pb-28 py-8 px-4 md:px-10 lg:px-20 relative overflow-hidden">
       {/* Background dots image */}
       <Image
         src="/dots-bg.png"

@@ -30,7 +30,7 @@ const caseStudies = [
 export const SuccessSection = () => {
   return (
     <section
-      className="flex flex-col w-full px-2 sm:px-0 py-16 sm:py-40 justify-center mx-auto  items-center relative"
+      className="flex flex-col w-full max-w-[1440px] px-2 sm:px-0 py-16 sm:py-40 justify-center mx-auto  items-center relative"
       
     >
       {/* Heading */}

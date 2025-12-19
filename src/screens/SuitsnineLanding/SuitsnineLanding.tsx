@@ -20,7 +20,7 @@ const scrollingNumbers = ["1", "2", "3", "4", "56", "7", "8", "9"];
 
 export const SuitsnineLanding = (): JSX.Element => {
   return (
-    <div className="bg-[#f0f3ff] overflow-hidden w-full max-w-[1440px] justify-center mx-auto relative pt-20">
+    <div className="bg-[#f0f3ff] overflow-hidden w-full justify-center mx-auto relative pt-20">
        <HeroSection />
       <PlatformsSection />
       <SuccessSection />

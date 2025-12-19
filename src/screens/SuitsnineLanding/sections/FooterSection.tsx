@@ -16,10 +16,10 @@ const socialLinks = ["Facebook", "Instagram", "Twitter", "LinkedIn"];
 export const FooterSection = () => {
   return (
     <footer
-      className="relative w-full bg-transparent"
+      className="relative w-full bg-transparent mx-auto"
       
     >
-      <div className="relative w-full bg-[#ffffff] pt-12 sm:pt-20 md:pt-28 lg:pt-32 xl:pt-[147px] pb-12 sm:pb-20 md:pb-28 lg:pb-32 xl:pb-[147px]">
+      <div className="relative w-full  bg-[#ffffff] pt-12 sm:pt-20 md:pt-28 lg:pt-32 xl:pt-[147px] pb-12 sm:pb-20 md:pb-28 lg:pb-32 xl:pb-[147px]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12 lg:px-20 xl:px-[150px]">
           <Card data-aos="fade-up"
       data-aos-duration="1500" className="relative mt-10 sm:-mt-40 md:-mt-56 lg:-mt-64 xl:-mt-[294px] mb-12 sm:mb-20 md:mb-28 lg:mb-32 xl:mb-[147px] rounded-[15px] shadow-[0px_19px_41px_#66c4db1a,0px_75px_75px_#66c4db17,0px_169px_101px_#66c4db0d,0px_301px_120px_#66c4db03,0px_470px_131px_transparent] bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)] border-0">

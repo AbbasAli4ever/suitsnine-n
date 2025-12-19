@@ -98,9 +98,11 @@ export const AboutUsSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-screen flex items-center justify-center bg-white overflow-hidden"
+      id="about"
+      className="w-full bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)] h-screen"
     >
-      <div className="w-full h-full bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)] relative">
+      <div className="relative w-full max-w-[1440px] mx-auto h-screen flex items-center justify-center overflow-hidden">
+      <div className="w-full h-full  relative">
         {/* Content that slides up */}
         <div
           ref={contentRef}
@@ -176,6 +178,7 @@ export const AboutUsSection = () => {
             </button>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

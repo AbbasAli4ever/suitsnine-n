@@ -34,7 +34,7 @@ const faqItems = [
 export const TestimonialsSection = ()  => {
   return (
     <section
-      className="flex flex-col w-full items-start relative"
+      className="flex flex-col w-full items-start relative max-w-[1440px] mx-auto" 
       data-aos="fade-up"
       data-aos-duration="700"
     >

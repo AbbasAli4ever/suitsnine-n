@@ -52,9 +52,10 @@ export  const PlatformsSection = () => {
 
   return (
     <section
-      className="w-full bg-white py-5 sm:py-40 relative"
+      className=" w-full bg-white  "
       
     >
+      <div className="w-full max-w-[1440px] mx-auto py-5 sm:py-40 relative">
       {/* Background Image */}
       <div className="hidden sm:block sm:absolute top-0 left-0 w-full h-auto z-0">
         <Image
@@ -163,6 +164,7 @@ export  const PlatformsSection = () => {
             );
           })}
         </div>
+      </div>
       </div>
     </section>
   );

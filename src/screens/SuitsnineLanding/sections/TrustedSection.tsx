@@ -109,9 +109,10 @@ export  const TrustedSection = () => {
   }, []);
   return (
     <section
-      className="py-16 md:py-24 bg-white"
+      className="py-16 md:py-24 bg-white w-full"
       data-aos="fade-up"
       data-aos-duration="700"
+      id='results'
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Header Text */}
