@@ -95,7 +95,7 @@ const ReasonCard = ({ card, animation, circleColor,index, spanClass = '' }: Reas
         {/* Decorative background shape */}
         {index < 3 && (
         <div style={{ backgroundColor: circleColor || '#FFFFFF' }}
-          className={`absolute w-[100%] h-[120%] rounded-full opacity-20 hidden md:block ${
+          className={`absolute w-[100%] h-[120%] rounded-full opacity-20  ${
             index < 3
               ? '-top-[10%] left-[-60%]'
               : 'top-[-30%] right-[-20%]'

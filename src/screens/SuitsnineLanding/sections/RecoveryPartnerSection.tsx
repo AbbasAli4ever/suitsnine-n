@@ -38,16 +38,16 @@ export const RecoveryPartnerSection = () => {
   return (
     // Outer section container
     <section
-      className="py-16 md:py-36 bg-white w-full"
+      className="py-4 md:py-36 bg-white w-full"
       data-aos="fade-up"
       data-aos-duration="1500"
     >
       <div className="container mx-auto px-4 max-w-7xl">
         {/* Main Grid: 1 column on small screens, 2 columns on large screens (lg) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center">
 
           {/* --- LEFT COLUMN: Text and Stats --- */}
-          <div className="flex flex-col gap-0 sm:gap-4 mt-10 order-1" data-aos="fade-right" data-aos-duration="1500">
+          <div className="flex flex-col gap-2 sm:gap-4 mt-10 order-1" data-aos="fade-right" data-aos-duration="1500">
 
             {/* Heading */}
             <TextFade direction="up">

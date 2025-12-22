@@ -52,7 +52,7 @@ export  const PlatformsSection = () => {
 
   return (
     <section
-      className=" w-full bg-white  "
+      className=" w-full bg-white pb-7 sm:pb-0"
       
     >
       <div className="w-full max-w-[1440px] mx-auto py-5 sm:py-40 relative">
@@ -72,8 +72,7 @@ export  const PlatformsSection = () => {
         {/* Total Amount */}
         <div className="relative" data-aos="fade-up"
       data-aos-duration="1500">
-          <h2 className="text-6xl md:text-[150px] font-semibold sm:font-bold " data-aos="fade-up"
-      data-aos-duration="1500">
+          <h2 className="text-6xl md:text-[150px] font-semibold sm:font-bold ">
             <span
               className="bg-clip-text text-transparent"
               style={{

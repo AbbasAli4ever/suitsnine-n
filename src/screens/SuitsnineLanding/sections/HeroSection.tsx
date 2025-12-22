@@ -18,7 +18,7 @@ export const HeroSection = () => {
   const customerValues = [141, 156, 278, 192, 205];
   const [currentCustomerIndex, setCurrentCustomerIndex] = useState(0);
 
-  const successRateValues = [14, 18, 22, 16, 20];
+  const successRateValues = [95, 89, 96, 99, 88];
   const [currentSuccessIndex, setCurrentSuccessIndex] = useState(0);
 
 // GSAP animation
@@ -85,7 +85,7 @@ useEffect(() => {
 }, [customerValues.length, successRateValues.length]);
 
   return (
-    <section className="w-full max-w-[1440px] mx-auto pb-4 pt-12 sm:pb-28 py-8 px-4 md:px-10 lg:px-20 relative overflow-hidden">
+    <section className="w-full max-w-[1440px] mx-auto pb-4 pt-8 sm:pt-12 sm:pb-28 py-8 px-4 md:px-10 lg:px-20 relative overflow-hidden">
       {/* Background dots image */}
       <Image
         src="/dots-bg.png"
@@ -197,21 +197,21 @@ Fast
               alt=""
               width={40}
               height={40}
-              className="rounded-full border border-white object-cover"
+              className="rounded-full border border-white object-cover z-0"
             />
             <Image
               src="/person.jpg"
               alt=""
               width={40}
               height={40}
-              className="rounded-full border border-white object-cover"
+              className="rounded-full border border-white object-cover -z-1"
             />
             <Image
               src="/person.jpg"
               alt=""
               width={40}
               height={40}
-              className="rounded-full border border-white object-cover"
+              className="rounded-full border border-white object-cover -z-10"
             />
           </div>
           <div>
@@ -241,13 +241,13 @@ Fast
 
       {/* Bottom frames */}
       <div className="flex justify-center items-start h-[300px] md:h-[350px] mt-0 sm:mt-[50px] ml-0 xl:ml-5 relative w-full z-10 overflow-visible sm:overflow-hidden">
-        <div ref={frame1Ref} className="flex absolute top-0 md:top-7 -left-[240px] sm:left-[150px]">
+        <div ref={frame1Ref} className="flex absolute top-3 md:top-7 -left-[235px] sm:left-[150px]">
            <Image
             src="/Hero1.png"
             alt="frame2"
             width={280}
             height={300}
-            className="object-contain w-[250px] sm:w-[280px] h-auto rounded-2xl rotate-12 shadow-2xl"
+            className="object-contain w-[250px] sm:w-[280px] h-auto rounded-2xl rotate-[7deg] sm:rotate-12 shadow-2xl"
           />
         </div>
 
@@ -261,13 +261,13 @@ Fast
           />
         </div>
 
-        <div ref={frame3Ref} className="flex absolute top-0 md:top-7 -right-[240px] sm:right-[150px]">
+        <div ref={frame3Ref} className="flex absolute top-3 md:top-7 -right-[235px] sm:right-[150px]">
            <Image
             src="/Hero3.png"
             alt="frame2"
             width={280}
             height={300}
-            className="object-contain w-[250px] sm:w-[280px] h-auto rounded-2xl -rotate-12 shadow-2xl"
+            className="object-contain w-[250px] sm:w-[280px] h-auto rounded-2xl -rotate-[7deg] sm:-rotate-12 shadow-2xl"
           />
         </div>
       </div>

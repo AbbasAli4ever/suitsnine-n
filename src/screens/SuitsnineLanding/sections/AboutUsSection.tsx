@@ -110,21 +110,21 @@ export const AboutUsSection = () => {
           ref={contentRef}
           className="absolute inset-0 flex justify-center items-center py-[150px] px-4"
         >
-          <div className="w-full max-w-[1140px] flex flex-col gap-6" data-aos="fade-up" data-aos-duration="1500">
+          <div className="w-full max-w-[1140px] flex flex-col gap-4 sm:gap-6" data-aos="fade-up" data-aos-duration="1500">
 
             <TextFade direction="up">
-              <h2 className="text-center sm:text-start text-[54px] font-bold text-white">
+              <h2 className="text-start text-[45px] sm:text-[54px] font-bold text-white">
                 About Us
               </h2>
             </TextFade>
+             <div className="w-full max-w-[1140px] flex flex-col gap-8 sm:gap-6">
+            <p ref={p1Ref} className="font-sans font-normal text-[19px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]"></p>
+            <p ref={p2Ref} className="font-sans font-normal text-[19px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]"></p>
 
-            <p ref={p1Ref} className="font-sans font-normal text-[17px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]"></p>
-            <p ref={p2Ref} className="font-sans font-normal text-[17px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]"></p>
-
-            <p className="font-sans font-normal text-[17px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]">
+            <p className="font-sans font-normal text-[19px] sm:text-[28px] leading-0 sm:leading-[39px] text-[#40527b]">
               <span ref={p3Ref}></span>
             </p>
-
+            </div>
           </div>
         </div>
 

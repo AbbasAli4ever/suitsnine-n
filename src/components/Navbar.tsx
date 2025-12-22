@@ -64,7 +64,7 @@ export const Navbar = (): JSX.Element => {
       </nav>
 
       {/* Mobile Navbar (below xl) */}
-      <nav className="xl:hidden fixed top-6 flex px-2 justify-between items-center left-1/2 bg-[#ffffffb2] rounded-full -translate-x-1/2 z-50 w-full max-w-[calc(100%-2rem)] h-[66px] overflow-visible backdrop-blur-[2.0px] backdrop-brightness-[110%] [-webkit-backdrop-filter:blur(2.0px)_brightness(110%)] border-b [border-bottom-style:solid] border-[#0000000d] shadow-[inset_0_1px_0_rgba(255,255,255,0.40),inset_1px_0_0_rgba(255,255,255,0.32),inset_0_-1px_1px_rgba(0,0,0,0.13),inset_-1px_0_1px_rgba(0,0,0,0.11)]">
+      <nav className="xl:hidden fixed top-6 flex pl-2 pr-3 justify-between items-center left-1/2 bg-[#ffffffb2] rounded-full -translate-x-1/2 z-50 w-full max-w-[calc(100%-2rem)] h-[66px] overflow-visible backdrop-blur-[2.0px] backdrop-brightness-[110%] [-webkit-backdrop-filter:blur(2.0px)_brightness(110%)] border-b [border-bottom-style:solid] border-[#0000000d] shadow-[inset_0_1px_0_rgba(255,255,255,0.40),inset_1px_0_0_rgba(255,255,255,0.32),inset_0_-1px_1px_rgba(0,0,0,0.13),inset_-1px_0_1px_rgba(0,0,0,0.11)]">
         {/* Hamburger Icon */}
         <div className="flex gap-1">
         <button

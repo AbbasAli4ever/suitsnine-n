@@ -35,7 +35,7 @@ const faqItems = [
 export const TestimonialsSection = ()  => {
   return (
     <section
-      className="flex flex-col w-full items-start relative max-w-[1440px] mx-auto" 
+      className="flex flex-col w-full items-start relative max-w-[1440px] mx-auto z-10 "
       data-aos="fade-up"
       data-aos-duration="700"
     >
@@ -75,7 +75,7 @@ export const TestimonialsSection = ()  => {
 
 
         <div className="absolute -right-[140px] sm:right-auto top-[100px] sm:top-auto sm:relative w-[226px] h-[221px] ml-auto flex " data-aos="fade-up" data-aos-duration="1500">
-          <div className="absolute left-0 sm:-left-5 w-7 sm:w-10 h-7 sm:h-10 bg-[#ee952d] rounded-[40px]" />
+          <div className="absolute left-0 sm:-left-5 w-4 sm:w-10 h-4 sm:h-10 bg-[#ee952d] rounded-[40px]" />
 
           <div className="absolute w-[70px] sm:w-[91.15%] top-3 h-[70px] sm:h-[209px] bg-[url(/bubble-purple-png.png)] bg-cover bg-[50%_50%]" />
         </div>
@@ -111,6 +111,47 @@ export const TestimonialsSection = ()  => {
         </div>
 
       </div>
+      <div className="flex w-full justify-center px-4 relative py-14 sm:py-0">
+      <Card data-aos="fade-up"
+            data-aos-duration="1500" className="w-full max-w-[1000px] rounded-[15px] relative sm:absolute bottom-auto sm:-bottom-[150px] z-auto sm:z-50 shadow-[0px_19px_41px_#66c4db1a,0px_75px_75px_#66c4db17,0px_169px_101px_#66c4db0d,0px_301px_120px_#66c4db03,0px_470px_131px_transparent] bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)] border-0">
+                  <CardContent className="flex flex-col items-center gap-6 sm:gap-7 md:gap-8 lg:gap-9 xl:gap-9 px-6 sm:px-10 md:px-16 lg:px-24 xl:px-[70px] py-8 sm:py-10 md:py-12 lg:py-14 xl:py-[50px]">
+                    <TextFade direction="up">
+                      <div className="flex flex-col items-center gap-3 sm:gap-4 md:gap-[18px] w-full" data-aos="fade-up" data-aos-duration="1500">
+                        <div className="flex flex-col sm:flex-row items-center justify-center w-full [font-family:'Inter',Helvetica] font-normal text-[#ffffff] text-center sm:text-left">
+                          <span className="font-bold text-2xl sm:text-3xl md:text-[32px] lg:text-[36px] xl:text-[40.5px] tracking-[-0.33px] leading-tight sm:leading-[44.6px]">
+                            Have a project in mind?{" "}
+                          </span>
+                          <span style={{ fontFamily: '"Times New Roman", serif' }} className="[font-family:'Times_New_Roman-BoldItalicMT',Helvetica] font-bold italic text-3xl sm:text-4xl md:text-[44px] lg:text-[50px] xl:text-[56px] tracking-[-0.63px] leading-tight sm:leading-[61.6px]">
+                            Let&#39;s Talk
+                          </span>
+                        </div>
+                        <p className="[font-family:'Inter',Helvetica] font-normal text-[#ffffff] text-sm sm:text-base md:text-[16.5px] text-center tracking-[0] leading-6 sm:leading-7 md:leading-[27px]">
+                          We help vendors reduce losses, strengthen cash flow, and
+                          protect revenue.
+                        </p>
+                      </div>
+                    </TextFade>
+                    <Link
+                                  href="https://wa.me/447366162658"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                      <Button
+                             variant="orange"
+                             size="lg"
+                             icon="/buttonarrow.png"
+                             iconAlt="arrow"
+                             iconWidth={24}
+                             iconHeight={24}
+                             className="border border-white"
+                             data-aos="fade-up" data-aos-duration="1500"
+                           >
+                             Book a Consultation
+                           </Button>
+                           </Link>
+                  </CardContent>
+                </Card>
+                </div>
     </section>
   );
 };

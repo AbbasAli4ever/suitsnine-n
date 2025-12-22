@@ -49,7 +49,7 @@ const AssessmentSection = () => {
 
           {/* --- Title Section --- */}
           <TextFade direction="up">
-            <div className="mb-6 sm:mb-2">
+            <div className="mb-4 sm:mb-2">
               <p style={{ fontFamily: '"Times New Roman", serif' }} className="text-3xl sm:text-5xl md:text-6xl italic font-serif font-bold mb-1">
                 Instant Fund Release
               </p>
@@ -58,13 +58,13 @@ const AssessmentSection = () => {
               {/* 'text-5xl' for large screens, 'sm:text-6xl' for mobile, 'font-extrabold' for weight.
                 The purple underline is simulated by the 'border-b-4' with a margin.
               */}
-              <h1 style={{ fontFamily: '"Times New Roman", serif' }} className="text-3xl sm:text-5xl md:text-6xl font-bold italic pb-2 sm:pb-0 mx-auto inline-block bg-gradient-to-r from-[#c5bfec] to-[#9090f5] bg-clip-text text-transparent px-4">
+              <h1 style={{ fontFamily: '"Times New Roman", serif' }} className="text-3xl sm:text-5xl md:text-6xl font-bold italic pb-0 sm:pb-0 mx-auto inline-block bg-gradient-to-r from-[#c5bfec] to-[#9090f5] bg-clip-text text-transparent px-4">
                 Assessment
               </h1>
             </div>
 
             {/* --- Subtext/Description --- */}
-            <p className="text-base sm:text-lg w-full md:w-[400px] mx-auto mb-10 mt-4 px-2">
+            <p className="text-base sm:text-lg w-full md:w-[400px] mx-auto mb-10 mt-0 sm:mt-4 px-2">
               Find out how your frozen money can be unlocked under 30 seconds.
             </p>
           </TextFade>
